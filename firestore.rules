@@ -1,0 +1,38 @@
+rules_version = '2';
+// L.K IMPORTS · regras do Firestore
+// Só a conta do administrador (e-mail abaixo) lê e grava. Troque o e-mail
+// para o mesmo que está em firebase-config.js → usuarios → "ADMIN-LK".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email in ['admin@lkimports.com.br'];
+    }
+
+    // Todo registro é gravado já cifrado: só {iv, ct, ts}.
+    function cifrado() {
+      return request.resource.data.keys().hasOnly(['iv', 'ct', 'ts'])
+        && request.resource.data.iv is string
+        && request.resource.data.ct is string
+        && request.resource.data.ct.size() < 1000000;
+    }
+
+    // Sal e verificador da senha (não revelam a senha nem a chave).
+    match /cofre/meta {
+      allow read: if admin();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['user', 'salt', 'verify', 'criado', 'alterado']);
+      allow delete: if false;
+    }
+
+    match /{colecao}/{id} {
+      allow read, delete: if admin()
+        && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
+                       'avaliacoes', 'caixa', 'auditoria', 'config'];
+      allow create, update: if admin() && cifrado()
+        && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
+                       'avaliacoes', 'caixa', 'auditoria', 'config'];
+    }
+  }
+}
