@@ -64,6 +64,13 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 
 ## Atualizar o sistema depois
 
+Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo dele de novo em **Firebase → Firestore Database → Regras → Publicar**. Sem isso, a parte nova do sistema não consegue gravar (o resto continua funcionando).
+
+### Histórico de versões
+- **17/12/2026** — nova área **Negociação**: Simulador de parcelas (Tabela Price por prazo, simulador livre, lucro interno, projeção de caixa, DRE e comparativo de canais) e **Propostas e negociações** (salvar, enviar no WhatsApp, PDF para o cliente, fechar venda). Correção da porcentagem na proposta de empréstimo (semanal 4 semanas = 1 mês; linha “Juros do contrato”; CET só como nota). Regras do Firestore com a nova coleção `propostas`.
+- **11/12/2026** — primeira versão no GitHub Pages + Firebase.
+
+
 No GitHub, abra o arquivo (por exemplo `index.html`) → ícone de lápis → cole a nova versão → **Commit changes**. O site atualiza em 1 a 2 minutos. Se a tela antiga continuar aparecendo, recarregue com **Ctrl + Shift + R**.
 
 Nunca apague o projeto do Firebase nem troque o `projectId`: é lá que ficam os dados.
