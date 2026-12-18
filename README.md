@@ -67,6 +67,8 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo dele de novo em **Firebase → Firestore Database → Regras → Publicar**. Sem isso, a parte nova do sistema não consegue gravar (o resto continua funcionando).
 
 ### Histórico de versões
+- **18/12/2026 (2)** — **Simulador livre de parcelas**: a taxa recomendada agora desce aos poucos entre os prazos da tabela (antes caía de uma vez de 8x para 9x, e 9x saía mais barato no total que 8x). A taxa virou um campo editável (ao mês ou por parcela), com a recomendada sempre visível e o botão “Voltar para a recomendada”. Propostas guardam a taxa usada.
+- **18/12/2026** — novo **Bloqueio de aparelhos** (Controle): cadastro por número de série e IMEI (com validação), vínculo com venda ou empréstimo, política de aviso e bloqueio por dias de atraso, fila de ações do dia, passo a passo para o Modo Perdido no console do MDM, acordos, histórico por aparelho. Regras do Firestore com a coleção `dispositivos`.
 - **17/12/2026** — nova área **Negociação**: Simulador de parcelas (Tabela Price por prazo, simulador livre, lucro interno, projeção de caixa, DRE e comparativo de canais) e **Propostas e negociações** (salvar, enviar no WhatsApp, PDF para o cliente, fechar venda). Correção da porcentagem na proposta de empréstimo (semanal 4 semanas = 1 mês; linha “Juros do contrato”; CET só como nota). Regras do Firestore com a nova coleção `propostas`.
 - **11/12/2026** — primeira versão no GitHub Pages + Firebase.
 
@@ -74,6 +76,18 @@ Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo del
 No GitHub, abra o arquivo (por exemplo `index.html`) → ícone de lápis → cole a nova versão → **Commit changes**. O site atualiza em 1 a 2 minutos. Se a tela antiga continuar aparecendo, recarregue com **Ctrl + Shift + R**.
 
 Nunca apague o projeto do Firebase nem troque o `projectId`: é lá que ficam os dados.
+
+## Bloqueio de aparelhos (MDM)
+
+O bloqueio de um iPhone é feito pelo **gerenciamento de dispositivos (MDM)** da Apple, não pelo site. O sistema decide quem avisar, bloquear e liberar e guia cada passo; o comando é dado no console do MDM (ex.: https://business.apple.com) e confirmado no sistema.
+
+1. **Antes de entregar o aparelho:** inscreva-o no Apple Business (ou no seu MDM) como **supervisionado** e colha a assinatura da cláusula de bloqueio no contrato.
+2. **No sistema:** Controle → Bloqueio de aparelhos → Cadastrar aparelho (ou pelo botão no detalhe da venda/empréstimo). Informe o **número de série** (Ajustes → Geral → Sobre) e o **IMEI** (*#06#).
+3. **Política:** defina com quantos dias de atraso avisar e bloquear, o telefone e a mensagem da tela de bloqueio.
+4. **No dia a dia:** a lista “Ações recomendadas hoje” mostra quem avisar, bloquear ou liberar. Siga o passo a passo, execute no console e clique em confirmar.
+5. **Quitou:** libere, remova o aparelho do MDM e clique em “Encerrar gestão”.
+
+O bloqueio remoto por dívida é contestado na Justiça brasileira: use só com cláusula assinada e valide o contrato com um advogado.
 
 ## No celular
 

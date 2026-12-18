@@ -29,10 +29,10 @@ service cloud.firestore {
     match /{colecao}/{id} {
       allow read, delete: if admin()
         && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
-                       'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas'];
+                       'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas', 'dispositivos'];
       allow create, update: if admin() && cifrado()
         && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
-                       'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas'];
+                       'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas', 'dispositivos'];
     }
   }
 }
