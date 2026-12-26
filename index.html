@@ -1612,7 +1612,7 @@ function ptConfigDoc(){const p=ptCfg(),P=simCfg(),A=cfg().av,g=cfg();
  return{v:1,empresa:g.empresa||'L.K IMPORTS',whats:onlyD(p.whats||g.telefone||''),boasVindas:String(p.boasVindas||'').slice(0,300),catOn:!!p.catOn,simOn:!!p.simOn,avOn:!!p.avOn,
   cat:p.catOn?ptCatalogo():[],
   sim:p.simOn?{planos:P.planos.map(x=>({n:+x.n,taxa:+x.taxa,nome:String(x.nome||'')})),arred:!!P.arred,freqs:p.freqs.filter(f=>FREQD[f]),maxN:p.maxN,entMin:Math.max(0,Math.min(.9,+p.entMin||0))}:null,
-  av:p.avOn?{tab:A.tab.map(s=>({s:s.s,r:s.r.map(r=>({m:r.m,cap:r.cap,v:+r.v}))})),reg:A.reg.map(g=>({k:g.k,l:g.l,o:g.o.map(o=>[o[0],+o[1]])})),arred:+A.arred||0}:null}}
+  av:p.avOn?{tab:A.tab.map(s=>({s:s.s,r:s.r.map(r=>({m:r.m,cap:r.cap,v:+r.v}))})),reg:A.reg.map(g=>({k:g.k,l:g.l,o:g.o.map(o=>({t:String(o[0]),p:+o[1]||0}))}))/* o Firestore não aceita lista dentro de lista */,arred:+A.arred||0}:null}}
 function ptChaveDoc(){const p=ptCfg(),g=cfg();return{v:1,ativo:!!p.ativo,pub:p.pub,empresa:g.empresa||'L.K IMPORTS',whats:onlyD(p.whats||g.telefone||''),exigeFiador:!!p.exigeFiador,at:Date.now()}}
 /* extrato do cliente: contratos e vendas, sem custo, lucro, juros internos ou anotações */
 function ptExtrato(c){const cs=contas().filter(x=>x.cliId===c.id&&!['cancelado','cancelada','renegociado'].includes(x.d.situacao));
