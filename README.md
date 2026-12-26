@@ -50,7 +50,7 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 11. **Criar a conta do administrador.** Abra o site → digite o usuário `ADMIN-LK` e a **senha inicial** → clique em **“Primeiro acesso: criar a conta no Firebase”**. O sistema cria a conta e entra.
     Nas próximas vezes use só **Entrar no sistema**.
 12. **Trocar a senha (obrigatório).** Dentro do sistema: **Configurações → Alterar senha** (mínimo de 10 caracteres). Como o código é público, a senha inicial não deve continuar em uso. A troca atualiza o Firebase e recifra todos os dados.
-13. **Bloquear novos cadastros.** Firebase → **Authentication → Configurações → Ações do usuário** (*User actions*) → desmarque **Ativar criação (inscrição)** → **Salvar**.
+13. **Novos cadastros (inscrição).** Firebase → **Authentication → Configurações → Ações do usuário** (*User actions*) → **Ativar criação (inscrição)**. Deixe **marcado** se for usar o Portal do cliente (os clientes criam o próprio acesso; as regras do Firestore impedem que vejam qualquer dado da empresa). Desmarque só se não for usar o portal.
     Mesmo sem isso, as regras do Firestore só aceitam o e‑mail do administrador — este passo é uma camada extra.
 
 ## Parte 4 · Trazer os dados que já existem
@@ -67,6 +67,7 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo dele de novo em **Firebase → Firestore Database → Regras → Publicar**. Sem isso, a parte nova do sistema não consegue gravar (o resto continua funcionando).
 
 ### Histórico de versões
+- **26/12/2026** — **Portal do cliente**: Área do cliente (`cliente.html`) com criação de acesso, cadastro com fiador e documentos, análise e aprovação pelo ADMIN-LK, painel com contratos e atrasos, simulação de compra/upgrade, avaliação do próprio iPhone, catálogo sem dados internos e simulações salvas. No painel: módulo **Portal do cliente**, publicação automática, resposta às simulações, convite pelo WhatsApp e **proposta com link** no WhatsApp. Regras do Firestore com as coleções do portal.
 - **18/12/2026 (5)** — **Payback refeito**: por padrão, capital = custo do aparelho − entrada e cada parcela pelo valor exato do simulador; lucro = entrada + parcelas − custo do aparelho. Botão “Com imposto e custos da operação” mostra o lucro líquido, e o demonstrativo “Do lucro bruto ao lucro líquido” explica cada desconto.
 - **18/12/2026 (4)** — **Correção do payback**: cada parcela entra pelo valor exato calculado no simulador (com os juros, inclusive taxa editada), e o capital é o mesmo “Capital que você empata” do resumo. O imposto passa a aparecer no lucro final e num cenário à parte.
 - **18/12/2026 (3)** — **Payback** no Simulador de parcelas: ícone ao lado de cada opção, no simulador livre (diárias, semanais, quinzenais e mensais), no resumo da proposta e na aba Lucro interno. Mostra em qual parcela o capital volta, a data, o saldo parcela a parcela, o cenário com inadimplência e o lucro depois do payback. Informação interna: não vai para o PDF nem para o WhatsApp do cliente.
@@ -91,6 +92,24 @@ O bloqueio de um iPhone é feito pelo **gerenciamento de dispositivos (MDM)** da
 5. **Quitou:** libere, remova o aparelho do MDM e clique em “Encerrar gestão”.
 
 O bloqueio remoto por dívida é contestado na Justiça brasileira: use só com cláusula assinada e valide o contrato com um advogado.
+
+## Portal do cliente (Área do cliente)
+
+Página separada do painel: `cliente.html` (endereço: `https://lk-vendas.github.io/lk-sistema/cliente.html`). O login do ADMIN-LK continua igual; abaixo dele aparece só um link discreto “Área do cliente”.
+
+**O cliente pode:** criar o acesso; enviar o cadastro (dados, endereço, referências, fiador e documentos com foto); depois de aprovado, ver os contratos e as compras (quanto já pagou, saldo, atrasos e parcelas), simular compra ou upgrade na diária, semanal, quinzenal ou mensal, avaliar o próprio iPhone, ver o catálogo e salvar simulações para a equipe analisar.
+
+**O cliente nunca vê:** custo, IMEI, série, código interno, fornecedor, origem, lucro, parâmetros internos, observações, dados de outros clientes ou qualquer configuração. Ele não altera nada do sistema.
+
+**Segurança:** cadastro, documentos, simulações e extratos são criptografados de ponta a ponta (ECDH P-256 + AES-256-GCM): só o ADMIN-LK e o próprio cliente abrem. A chave privada do ADMIN-LK fica dentro do cofre cifrado; a do cliente, cifrada com a senha dele. A proposta enviada por link é cifrada com uma chave que viaja só no link.
+
+**Para ativar:**
+1. Publique o `firestore.rules` novo (Firestore Database → Regras → Publicar).
+2. Authentication → Configurações → Ações do usuário → marque **Ativar criação (inscrição)**.
+3. No sistema: **Pessoas → Portal do cliente** → informe o WhatsApp de atendimento → **Ativar portal**.
+4. Envie o link aos clientes (botão “Compartilhar no WhatsApp” ou “Convidar ao portal” na ficha do cliente).
+
+**No dia a dia:** o contador do menu avisa novos cadastros e simulações. Abra o cadastro, confira os documentos e clique em **Aprovar e vincular** (escolha o cliente já existente no banco ou crie um novo). Catálogo, tabelas e extratos são publicados sozinhos sempre que o sistema está aberto. No Simulador, o botão **Enviar proposta com link** gera o link seguro e abre o WhatsApp do cliente com a mensagem pronta.
 
 ## No celular
 

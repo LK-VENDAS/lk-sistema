@@ -1,7 +1,8 @@
 rules_version = '2';
 // L.K IMPORTS · regras do Firestore
-// Só a conta do administrador (e-mail abaixo) lê e grava. Troque o e-mail
-// para o mesmo que está em firebase-config.js → usuarios → "ADMIN-LK".
+// Só a conta do administrador (e-mail abaixo) lê e grava os dados da empresa.
+// Troque o e-mail para o mesmo que está em firebase-config.js → usuarios → "ADMIN-LK".
+// Portal do cliente: cada cliente só enxerga o que é dele, e nada é gravado sem cifra.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -10,7 +11,7 @@ service cloud.firestore {
         && request.auth.token.email in ['admin@lkimports.com.br'];
     }
 
-    // Todo registro é gravado já cifrado: só {iv, ct, ts}.
+    // Todo registro da empresa é gravado já cifrado: só {iv, ct, ts}.
     function cifrado() {
       return request.resource.data.keys().hasOnly(['iv', 'ct', 'ts'])
         && request.resource.data.iv is string
@@ -33,6 +34,99 @@ service cloud.firestore {
       allow create, update: if admin() && cifrado()
         && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
                        'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas', 'dispositivos'];
+    }
+
+    // ===================== PORTAL DO CLIENTE =====================
+
+    function logado() { return request.auth != null; }
+    function dono(uid) { return logado() && request.auth.uid == uid; }
+    function temAcesso() {
+      return exists(/databases/$(database)/documents/acessos/$(request.auth.uid));
+    }
+    function situacao() {
+      return get(/databases/$(database)/documents/acessos/$(request.auth.uid)).data.status;
+    }
+    // cadastro aprovado pela equipe
+    function aprovado() { return logado() && temAcesso() && situacao() == 'aprovado'; }
+    // cadastro ainda pode ser enviado/corrigido pelo cliente
+    function editavel() { return logado() && (!temAcesso() || situacao() in ['pendente', 'correcao']); }
+    // conteúdo selado (cifrado para o admin e para o próprio cliente)
+    function selado(d) {
+      return d.v == 1 && d.epk is map && d.kA is map && d.iv is string && d.ct is string
+        && d.ct.size() < 1000000;
+    }
+
+    // chave pública do admin (para o cliente selar o cadastro)
+    match /portal/chave {
+      allow read: if logado();
+      allow write: if admin();
+    }
+    // catálogo, tabela de simulação e de avaliação publicados (sem custo, IMEI, origem)
+    match /portal/config {
+      allow read: if admin() || aprovado();
+      allow write: if admin();
+    }
+
+    // conta do cliente: e-mail, chave pública e chave privada cifrada com a senha dele
+    match /contas/{uid} {
+      allow read: if admin() || dono(uid);
+      allow create, update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['v', 'email', 'nome', 'tel', 'pub', 'wrap', 'criado', 'atualizado'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.pub is map && request.resource.data.wrap is map
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 120
+        && request.resource.data.tel is string && request.resource.data.tel.size() <= 20;
+      allow delete: if admin();
+    }
+
+    // situação do acesso: só o admin decide (aprovado, correcao, recusado, bloqueado)
+    match /acessos/{uid} {
+      allow read: if admin() || dono(uid);
+      allow write: if admin();
+    }
+
+    // ficha de cadastro selada (dados, fiador, referências)
+    match /cadastros/{uid} {
+      allow read: if admin() || dono(uid);
+      allow create, update: if dono(uid) && editavel()
+        && request.resource.data.keys().hasOnly(['v', 'epk', 'kA', 'kC', 'iv', 'ct', 'enviado'])
+        && selado(request.resource.data);
+      allow delete: if admin();
+    }
+
+    // documentos anexados (um por documento), id = uid_nome
+    match /anexos/{aid} {
+      allow read: if admin() || (logado() && aid.matches(request.auth.uid + '_[a-z0-9]{1,16}'));
+      allow create, update: if logado() && aid.matches(request.auth.uid + '_[a-z0-9]{1,16}') && editavel()
+        && request.resource.data.keys().hasOnly(['v', 'epk', 'kA', 'kC', 'iv', 'ct'])
+        && selado(request.resource.data);
+      allow delete: if admin() || (logado() && aid.matches(request.auth.uid + '_[a-z0-9]{1,16}') && editavel());
+    }
+
+    // simulações salvas pelo cliente para a equipe analisar
+    match /simcli/{sid} {
+      allow read: if admin() || (logado() && resource.data.uid == request.auth.uid);
+      allow create: if aprovado()
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'criado', 'v', 'epk', 'kA', 'kC', 'iv', 'ct'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'enviada'
+        && selado(request.resource.data);
+      allow update: if admin();
+      allow delete: if admin()
+        || (logado() && resource.data.uid == request.auth.uid && resource.data.status == 'enviada');
+    }
+
+    // extrato do cliente (contratos, pagos, atrasos), publicado e selado pelo admin
+    match /extratos/{uid} {
+      allow read: if admin() || (dono(uid) && aprovado());
+      allow write: if admin();
+    }
+
+    // proposta enviada por link: conteúdo cifrado com a chave que vai só no link
+    match /ofertas/{oid} {
+      allow get: if true;
+      allow list: if admin();
+      allow write: if admin();
     }
   }
 }
