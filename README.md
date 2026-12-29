@@ -67,6 +67,8 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo dele de novo em **Firebase → Firestore Database → Regras → Publicar**. Sem isso, a parte nova do sistema não consegue gravar (o resto continua funcionando).
 
 ### Histórico de versões
+- **29/12/2026 (2)** — **Gasto × retorno** nos painéis de empréstimos e de vendas de iPhone: gasto real (dinheiro emprestado / custo dos aparelhos vendidos), quanto já voltou para o caixa, quanto falta para empatar e o retorno se todos pagarem, com barra comparativa. Só visualização; contratos e vendas canceladas ficam fora. Sem mudança no banco nem nas regras.
+- **29/12/2026** — novo **Mapa de clientes** (Pessoas): cada cliente no endereço do cadastro, com satélite, mapa simplificado e ruas; pinos coloridos pela situação (em atraso, vence hoje, em breve, em dia, quitado, sem contrato); painel do cliente com dias de atraso, valor vencido, parcelas pagas, contratos, próximas movimentações, “Recebi”, cobrança e pedido de localização pelo WhatsApp, rota, Street View e Google Earth; ajuste do ponto arrastando ou colando o link do Google Maps; rota de cobrança com até 10 paradas; localização automática de clientes novos. **Sem mudança nas regras do Firestore.**
 - **26/12/2026** — **Portal do cliente**: Área do cliente (`cliente.html`) com criação de acesso, cadastro com fiador e documentos, análise e aprovação pelo ADMIN-LK, painel com contratos e atrasos, simulação de compra/upgrade, avaliação do próprio iPhone, catálogo sem dados internos e simulações salvas. No painel: módulo **Portal do cliente**, publicação automática, resposta às simulações, convite pelo WhatsApp e **proposta com link** no WhatsApp. Regras do Firestore com as coleções do portal.
 - **18/12/2026 (5)** — **Payback refeito**: por padrão, capital = custo do aparelho − entrada e cada parcela pelo valor exato do simulador; lucro = entrada + parcelas − custo do aparelho. Botão “Com imposto e custos da operação” mostra o lucro líquido, e o demonstrativo “Do lucro bruto ao lucro líquido” explica cada desconto.
 - **18/12/2026 (4)** — **Correção do payback**: cada parcela entra pelo valor exato calculado no simulador (com os juros, inclusive taxa editada), e o capital é o mesmo “Capital que você empata” do resumo. O imposto passa a aparecer no lucro final e num cenário à parte.
@@ -110,6 +112,26 @@ Página separada do painel: `cliente.html` (endereço: `https://lk-vendas.github
 4. Envie o link aos clientes (botão “Compartilhar no WhatsApp” ou “Convidar ao portal” na ficha do cliente).
 
 **No dia a dia:** o contador do menu avisa novos cadastros e simulações. Abra o cadastro, confira os documentos e clique em **Aprovar e vincular** (escolha o cliente já existente no banco ou crie um novo). Catálogo, tabelas e extratos são publicados sozinhos sempre que o sistema está aberto. No Simulador, o botão **Enviar proposta com link** gera o link seguro e abre o WhatsApp do cliente com a mensagem pronta.
+
+## Mapa de clientes
+
+**Onde:** Pessoas → **Mapa de clientes** (ou o botão **Ver no mapa** na ficha do cliente).
+
+**Cores:** vermelho pulsando = em atraso · amarelo = vence hoje · dourado = vence nos próximos dias · verde = em dia · roxo = quitado (sem contrato ativo) · cinza = sem contrato. Contorno tracejado = posição aproximada (bairro ou cidade). Pontos muito próximos viram um círculo com o número de clientes: toque para aproximar.
+
+**Primeira abertura:** o sistema localiza sozinho os endereços já cadastrados (aparece “Localizando endereços… X de Y”). Leva cerca de 1 a 3 minutos para todos os clientes, porque o serviço gratuito de endereços aceita 1 consulta por segundo. Pode trabalhar normalmente enquanto isso. Cada posição fica gravada no cadastro do cliente (cifrada, como o resto), então isso acontece só uma vez.
+
+**Clientes novos e mudanças:** ao cadastrar um cliente (no painel ou aprovado pelo Portal) ou mudar o endereço, o ponto aparece ou se move sozinho em segundos. Pagamentos mudam a cor na hora. Se um ponto ajustado à mão tiver o endereço alterado depois, o sistema não move: mostra “Endereço mudou — confira o ponto”.
+
+**Deixar o ponto exato na casa:**
+1. Filtro **Conferir posição** mostra quem está aproximado ou sem ponto.
+2. Abra o cliente → **Ajustar posição** → arraste o pino dourado até a casa no Satélite (ou toque no lugar) → **Salvar posição**.
+3. Ou **Pedir localização**: abre o WhatsApp do cliente pedindo a localização da casa. Quando ele mandar, copie o link e cole em **Ajustar posição** → **Usar** → **Salvar posição**.
+4. Se o cadastro tiver o “Link de localização (Google Maps)” completo, o sistema já usa esse ponto.
+
+**Rota de cobrança:** monta no Google Maps a rota com até 10 clientes em atraso ou vencendo hoje (ou do filtro escolhido), na ordem do mais próximo.
+
+**Privacidade:** para localizar, só a rua, o número, o bairro e a cidade são enviados ao serviço público de endereços do OpenStreetMap — nunca nome, CPF ou telefone. Imagens de satélite: Esri/Maxar. Mapas simplificado e de ruas: CARTO/OpenStreetMap.
 
 ## No celular
 

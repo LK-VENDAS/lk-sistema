@@ -283,6 +283,140 @@ tr.pbk td{background:rgba(226,183,94,.1)}
 </section>
 
 <!-- ================= APP ================= -->
+<style>
+/* ---------- gasto × retorno (painéis de empréstimos e vendas) ---------- */
+.hero.h5{background:linear-gradient(135deg,#5a2a16,#1a0d08 72%)}
+.hero.h6{background:linear-gradient(135deg,#0f4a34,#08160f 72%)}
+.hero.h7n{background:linear-gradient(135deg,#5a4410,#171106 72%)}.hero.h7n b{color:#fcd34d}
+.hero.h7p{background:linear-gradient(135deg,#14532d,#07140c 72%)}.hero.h7p b{color:#6ee7b7}
+.gxC{margin-bottom:20px!important}
+.gxB{--gxl:86px;--gxr:130px;position:relative;display:flex;flex-direction:column;gap:12px;padding:6px 0 4px}
+.gxR{display:grid;grid-template-columns:var(--gxl) minmax(0,1fr) var(--gxr);align-items:center;gap:0}
+.gxL{font-size:13px;font-weight:700;color:var(--mut)}
+.gxR b{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.gxT{height:22px;border-radius:8px;background:rgba(255,255,255,.05);display:flex;overflow:hidden;margin-right:14px}
+.gxT i{display:block;height:100%}
+i.gxG{background:linear-gradient(90deg,#b07d2e,#f6dc9a)}
+i.gxV{background:linear-gradient(90deg,#059669,#34d399)}
+i.gxA{background:repeating-linear-gradient(135deg,rgba(201,204,209,.38) 0 6px,rgba(201,204,209,.18) 6px 12px)}
+.gxM{position:absolute;top:0;bottom:-2px;width:0;border-left:2px dashed rgba(255,255,255,.55);transform:translateX(-14px)}
+.gxM span{position:absolute;bottom:-18px;left:-22px;font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.gxLeg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:var(--sil)}
+.gxLeg span{display:inline-flex;align-items:center;gap:7px}
+.gxLeg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+@media(max-width:640px){.gxB{--gxl:0px;--gxr:0px;gap:14px}.gxR{grid-template-columns:1fr auto;row-gap:6px}.gxR .gxT{grid-column:1/-1;grid-row:2;margin-right:0}.gxR b{font-size:14px}.gxM{display:none}}
+/* ---------- mapa de clientes ---------- */
+.mps-atraso{--c:#fb7185}.mps-hoje{--c:#fbbf24}.mps-prox{--c:#e2b75e}.mps-emdia{--c:#34d399}.mps-quit{--c:#a78bfa}.mps-sem{--c:#c9ccd1}.mps-todos{--c:#f3f3f5}.mps-conf{--c:#38bdf8}.mps-dash{--c:transparent}
+.mpd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+.mpd.mps-dash{border:1.5px dashed #c9ccd1;box-shadow:none}
+.mpk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mpk button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);font:600 13.5px "Plus Jakarta Sans",sans-serif;padding:0 14px;min-height:42px;border-radius:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.mpk button b{font-weight:800;font-variant-numeric:tabular-nums}
+.mpk button small{color:var(--mut);font-weight:600;font-size:12px}
+.mpk button:hover{border-color:var(--ln2)}
+.mpk button.on{border-color:rgba(226,183,94,.7);background:rgba(226,183,94,.1);box-shadow:inset 0 0 0 1px rgba(226,183,94,.25)}
+.mpBar{margin-bottom:14px}
+.mpChk{flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-self:flex-end;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--mut);cursor:pointer}
+.mpChk input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0;accent-color:#e2b75e}
+.mpW{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.mpMap{position:relative;height:max(560px,calc(100vh - 110px));border-radius:20px;overflow:hidden;border:1px solid var(--ln2);background:#0b0b10;isolation:isolate;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#mpM{position:absolute;inset:0;z-index:0}
+.mpL{height:max(560px,calc(100vh - 110px));overflow:auto;padding:12px!important;display:flex;flex-direction:column;gap:4px}
+.mpL>header{margin:2px 4px 8px!important}
+.mpRow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;padding:9px 10px;border-radius:12px;cursor:pointer}
+.mpRow:hover{background:var(--pn2)}
+.mpRow.on{background:rgba(226,183,94,.09);border-color:rgba(226,183,94,.45)}
+.mpRt{flex:1;display:flex;flex-direction:column;min-width:0}
+.mpRt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpRt small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpRow .chip{font-size:11px;padding:2px 8px}
+.mpSec{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:14px 6px 4px}
+.mpLoad{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;gap:10px;color:var(--mut);font-weight:600;background:radial-gradient(circle at 50% 40%,rgba(226,183,94,.08),transparent 60%),#0b0b10}
+.mpLoad>div{display:flex;flex-direction:column;align-items:center;max-width:320px}
+.mpSpin{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.15);border-top-color:#e2b75e;animation:mpRot .9s linear infinite;flex:none;display:inline-block}
+@keyframes mpRot{to{transform:rotate(360deg)}}
+.mpLeg{position:absolute;z-index:900;left:12px;bottom:34px;display:flex;flex-wrap:wrap;gap:6px 12px;max-width:min(560px,calc(100% - 90px));padding:8px 12px;border-radius:13px;background:rgba(10,10,14,.78);backdrop-filter:blur(12px);border:1px solid var(--ln);font-size:12px;font-weight:600;color:var(--sil)}
+.mpLeg span{display:inline-flex;align-items:center;gap:6px}
+.mpGeo{position:absolute;z-index:950;top:12px;left:12px;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100% - 24px));padding:10px 14px;border-radius:14px;background:rgba(10,10,14,.86);backdrop-filter:blur(12px);border:1px solid rgba(226,183,94,.35);font-size:13px}
+.mpGeo>div{flex:1}
+.mpBarP{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.mpBarP i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34d399,#10b981);transition:width .4s}
+.mpBarP.big{height:9px;margin:6px 0 14px}
+/* pinos */
+.mpIc{background:none!important;border:0!important}
+.mpPin{position:relative;width:30px;height:30px;display:grid;place-items:center}
+.mpPin i{position:relative;z-index:1;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.55),0 0 16px 3px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .2s}
+.mpPin.mps-atraso::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--c);animation:mpPulse 1.8s ease-out infinite}
+@keyframes mpPulse{from{transform:scale(.7);opacity:.95}to{transform:scale(2.4);opacity:0}}
+.mpPin.aprox::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.6px dashed var(--c);opacity:.9}
+.mpPin.alerta i{outline:2px solid #fbbf24;outline-offset:2px}
+.mpPin.sel i{transform:scale(1.55);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 30%,transparent),0 0 0 16px color-mix(in srgb,var(--c) 12%,transparent),0 0 26px 6px var(--c)}
+.mpCl{position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 55%),color-mix(in srgb,var(--c) 85%,#000);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 28%,transparent),0 6px 18px rgba(0,0,0,.5),0 0 26px color-mix(in srgb,var(--c) 60%,transparent);color:#0b0b10;cursor:pointer;transition:transform .15s}
+.mpCl:hover{transform:scale(1.08)}
+.mpCl b{font-weight:800;font-size:15px;letter-spacing:-.02em;color:#111}
+.mpCl em{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fb7185;color:#fff;font:800 11px/20px "Plus Jakarta Sans",sans-serif;font-style:normal;border:2px solid #0b0b10;text-align:center}
+.mpAdjPin{display:block;width:36px;height:48px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc9a'/%3E%3Cstop offset='.55' stop-color='%23d9a64b'/%3E%3Cstop offset='1' stop-color='%23b07d2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 46s15-15.4 15-27A15 15 0 0 0 3 19c0 11.6 15 27 15 27z' fill='url(%23g)' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='18' r='5.5' fill='%231a1205'/%3E%3C/svg%3E");filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));cursor:grab}
+/* painel do cliente */
+.mpP{position:absolute;z-index:1100;top:12px;right:12px;bottom:12px;width:min(392px,calc(100% - 24px));overflow:auto;background:rgba(13,13,19,.93);backdrop-filter:blur(18px);border:1px solid var(--ln2);border-radius:22px;padding:20px 18px 16px;box-shadow:0 24px 70px rgba(0,0,0,.6);animation:mpIn .25s ease;overscroll-behavior:contain}
+@keyframes mpIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.mpX{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:11px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.mpPh{display:flex;align-items:center;gap:14px;margin:0 40px 16px 0}
+.mpAv{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;letter-spacing:.02em;background:linear-gradient(160deg,#2a2a35,#15151c);border:3px solid var(--c);box-shadow:0 0 22px -4px var(--c)}
+.mpPh h3{font-size:21px;margin-bottom:6px;line-height:1.15}
+.mpPh p{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.mpBig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mpBig>div{padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--ln);display:flex;flex-direction:column;gap:3px;min-width:0}
+.mpBig span{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mpBig b{font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mpBig small{font-size:12px;color:var(--mut)}
+.mpBig .mpb-bad{border-color:rgba(251,113,133,.75);box-shadow:0 0 22px -6px rgba(251,113,133,.7),inset 0 0 0 1px rgba(251,113,133,.25)}
+.mpBig .mpb-bad b{color:#fff}
+.mpBig .mpb-wrn{border-color:rgba(251,191,36,.6)}.mpBig .mpb-wrn b{color:var(--wrn)}
+.mpBig .mpb-gd b{color:var(--gold)}.mpBig .mpb-ok b{color:var(--ok)}
+.mpPr{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);font-weight:600}
+.mpPr b{color:var(--sil)}
+.mpAc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mpAc .btn{justify-content:center;min-height:48px;border-radius:14px;padding:0 10px;font-size:14px;line-height:1.2;text-align:center;white-space:normal}
+.mpAc .btn:only-child{grid-column:1/-1}
+.mpQ{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.mpQ .btn{justify-content:center}
+.mpS{border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+.mpS h4{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mpCt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--pn);color:var(--ink);font:inherit;padding:10px 12px;border-radius:13px;cursor:pointer;margin-bottom:6px}
+.mpCt:hover{border-color:var(--ln2)}
+.mpCt>span:first-child{display:flex;flex-direction:column;min-width:0}
+.mpCt .chip{flex:none}
+.mpCt b{font-size:13.5px}
+.mpCt small{font-size:12px;color:var(--mut)}
+.mpDl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+.mpDl dt{color:var(--mut)}.mpDl dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mpEnd{margin:0 0 8px;font-weight:700;font-size:14px;line-height:1.4}
+.mpAc2{display:flex;flex-wrap:wrap;gap:6px}
+.mpWarn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);font-size:13px;margin:6px 0 10px}
+.mpWarn svg{width:17px;color:var(--wrn)}.mpWarn span{flex:1 1 180px}
+/* ajustar posição */
+.mpAdj{position:absolute;z-index:1100;top:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));padding:14px;border-radius:18px;background:rgba(13,13,19,.94);backdrop-filter:blur(16px);border:1px solid rgba(226,183,94,.55);box-shadow:0 20px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:10px}
+.mpAdjF{display:flex;gap:8px}.mpAdjF input{flex:1}
+.mpAdjB{display:flex;gap:8px;align-items:center;justify-content:flex-end}.mpAdjB span{margin-right:auto}
+/* Leaflet no tema do sistema */
+#mpM.leaflet-container{background:#0b0b10;font-family:"Plus Jakarta Sans",system-ui,sans-serif;outline:0}
+#mpM .leaflet-control-zoom{border:0!important;margin:0 12px 34px 0!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#mpM .leaflet-control-zoom a{width:42px;height:42px;line-height:40px;background:rgba(13,13,19,.88);color:#f3f3f5;border:1px solid var(--ln2)!important;font-size:20px}
+#mpM .leaflet-control-zoom a:first-child{border-radius:13px 13px 0 0}#mpM .leaflet-control-zoom a:last-child{border-radius:0 0 13px 13px;border-top:0!important}
+#mpM .leaflet-control-zoom a:hover{background:#1d1d27}
+#mpM .leaflet-control-attribution{background:rgba(7,7,11,.72);color:#8b8b96;font-size:10.5px;border-radius:8px 0 0 0;padding:1px 7px}
+#mpM .leaflet-control-attribution a{color:#c9ccd1}
+#mpM .leaflet-control-scale{margin:0 0 8px 12px!important}
+#mpM .leaflet-control-scale-line{background:rgba(7,7,11,.6);color:#c9ccd1;border-color:#c9ccd1}
+#mpM:not(.sat) .leaflet-tile-pane{filter:saturate(1.05)}
+.mpTip{background:rgba(13,13,19,.95)!important;color:#f3f3f5!important;border:1px solid var(--ln2)!important;border-radius:11px!important;padding:7px 11px!important;box-shadow:0 10px 26px rgba(0,0,0,.5)!important;font:600 12.5px "Plus Jakarta Sans",sans-serif!important;display:flex;flex-direction:column;gap:1px}
+.mpTip b{font-size:13px}.mpTip span{color:#b4b4c0}
+.mpTip::before{border-top-color:rgba(13,13,19,.95)!important}
+@media(max-width:1100px){.mpW{grid-template-columns:1fr}.mpL{height:auto;max-height:none}.mpMap{height:max(520px,68vh)}}
+@media(max-width:700px){.mpMap{height:74vh;min-height:470px;border-radius:18px}.mpP{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:80%;border-radius:22px;animation-name:mpUp}.mpLeg{display:none}.mpBig b{font-size:20px}
+ .mpk{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.mpk button{flex:none}.mpAdj{top:8px}}
+@keyframes mpUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
 <div class="app" id="app" hidden>
  <aside class="side" id="side">
   <div class="brand"><img src="data:image/jpeg;base64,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VEfbYrLdR9TMz1XzebK83vD7hcHtETPghkcEYJLY42Doxo3PQdySTuSSsS380EtsdDB9SCy3z/oui/l06iSe62BR6xZTRcPFw0ahp7acfrri25yyuhcakSgsIAfzbcv2NvTl81r5AWaYBWaY0j6/80a036vDms9T+tUrWch3PPz8xG+/wdvcVhaKK9a87RNEzMa9E6T2r6K9ira01627G3rheA+FiWeE+ypj+kVHXrhf+5xHOx76qP6RaURYPqyn3tf1SyPS59inshuZ154Zyfg4nnAH9tR/loLxwz7dcVzgfsmM/wCkWmUVfVlPvK/qk9Mn2KeyG5jeOGfbpi2cb/2xH9IvBu/DX4Yvm/7oj/LWnET1ZT72v6pPS59inshuH678N2/9S+a/uiP8tfm67cOe/wAHGczA/tiP8taiRPVtPvK/qk9Ln2KeyG16i6cPjqWVtNjmYtlLHBjnTx9HbdD8fz2WqERZWHw0WddKpnXpnVDduzc01iI6o0ERFkIhERAREQEREBERAREQEREFSOqoiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIERA8EREBERAREQEREBERAREQEREBERAREQf/2Q==" alt="L.K Imports"></div>
@@ -568,7 +702,7 @@ const NAV=[['Geral',[['inicio','Visão geral','home'],['cobranca','Cobrança do 
  ['Empréstimos',[['emp-painel','Painel de empréstimos','chart'],['emp-novo','Novo contrato','plus'],['emp-contratos','Contratos','file'],['emp-comissoes','Comissões','users']]],
  ['Vendas de iPhone',[['ven-painel','Painel de vendas','phone'],['ven-nova','Nova venda','cart'],['ven-lista','Vendas e diárias','list'],['avaliacao','Avaliação de iPhone','star'],['estoque','Estoque','box','est']]],
  ['Negociação',[['simulador','Simulador de parcelas','calc'],['propostas','Propostas e negociações','hand','neg']]],
- ['Pessoas',[['clientes','Banco de clientes','user'],['portal','Portal do cliente','globe','ptl']]],
+ ['Pessoas',[['clientes','Banco de clientes','user'],['mapa','Mapa de clientes','pin'],['portal','Portal do cliente','globe','ptl']]],
  ['Controle',[['inadimplencia','Inadimplência','alert','atr'],['bloqueio','Bloqueio de aparelhos','lock','blq'],['caixa','Caixa e financeiro','wallet'],['relatorios','Relatórios','print'],['auditoria','Auditoria','shield'],['config','Configurações','gear']]]];
 function drawNav(){$('#nav').innerHTML=NAV.map(([g,it])=>'<div class="grp">'+esc(g)+'</div>'+it.map(([h,l,i,c])=>`<a href="#${h}" data-v="${h}">${ico(i)}<span>${esc(l)}</span>${c?`<span class="cnt${c!=='atr'?' g':''}" data-cnt="${c}" hidden></span>`:''}</a>`).join('')).join('')}
 function navCounts(){const M=metrics(),t=todayISO();let nh=0;for(const x of contas())if(x.d.ativo&&(x.d.hoje||x.d.vencidas))nh++;
@@ -578,7 +712,7 @@ function route(){let h=location.hash.slice(1)||'inicio';if(!VIEWS[h])h='inicio';
  if(cur!==h){cur=h;$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));Object.values(CH).forEach(c=>c.destroy());for(const k in CH)delete CH[k];VIEWS[h].mount($('#view'));window.scrollTo(0,0);$('#side').classList.remove('open')}
  VIEWS[h].update()}
 let rt=0;
-function refresh(){if(!LOGGED)return;cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{if(!loaded())return;deriveAll();navCounts();route();try{ptTick()}catch(e){console.error(e)}try{modalRefresh?.()}catch(e){console.error(e)}})}
+function refresh(){if(!LOGGED)return;cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{if(!loaded())return;deriveAll();navCounts();route();try{ptTick()}catch(e){console.error(e)}try{mpTick()}catch(e){console.error(e)}try{modalRefresh?.()}catch(e){console.error(e)}})}
 const VS={};const vs=(k,d)=>VS[k]??=d;
 function bind(ids,fn){ids.forEach(i=>{const e=$('#'+i);if(e){e.oninput=fn;e.onchange=fn}})}
 
@@ -669,12 +803,13 @@ update(){const t=todayISO(),ref=vs('aRef',t),m=VS.aMode||'mes';let de,ate;
    EMPRÉSTIMOS
    ===================================================================== */
 VIEWS['emp-painel']={mount(v){v.innerHTML=`<header class="vh"><div><h1>Painel de empréstimos</h1><p>Dinheiro na rua, juros, prazos e quem está atrasado — diários, semanais e mensais.</p></div><div class="acts"><a class="btn" href="#emp-contratos">Todos os contratos</a><a class="btn p" href="#emp-novo">${ico('plus')}Novo contrato</a></div></header>
-<section class="heroes" id="eH"></section><section class="kpis" id="eK"></section>
+<section class="heroes" id="eH"></section><div id="eG"></div><section class="kpis" id="eK"></section>
 <section class="g2"><div class="card"><header><h2>Capital liberado por mês</h2></header><div class="ch"><canvas id="e1"></canvas></div></div><div class="card"><header><h2>Juros recebidos por mês <small>lucro</small></h2></header><div class="ch"><canvas id="e2"></canvas></div></div></section>
 <section class="card"><header><h2>Carteira ativa <small>quem pegou dinheiro, prazos e situação</small></h2><select id="eMod" style="width:auto">${opt('','Todas as modalidades',vs('eMod',''))}${['diaria','semanal','mensal'].map(m=>opt(m,MODL[m],VS.eMod)).join('')}</select></header><div id="eCart"></div></section>`;$('#eMod').onchange=e=>{VS.eMod=e.target.value;VIEWS['emp-painel'].update()}},
 update(){const t=todayISO(),act=S.emprestimos.filter(L=>DE[L.id]?.ativo),ms=lastMonths(12),pe=S.pagamentos.filter(p=>p.tipo==='emp');
  const cap=sum(act,L=>DE[L.id].capAberto),sd=sum(act,L=>DE[L.id].saldo),vv=sum(act,L=>DE[L.id].valorVencido),jr=sum(S.emprestimos,L=>DE[L.id]?.recJ||0);
  $('#eH').innerHTML=hero('h3','Capital na rua',brl(cap),act.length+' contrato(s) ativo(s)')+hero('h2','Saldo a receber',brl(sd),'capital + juros em aberto')+hero('h4','Juros recebidos',brl(jr),'lucro realizado',spark(recDias(14,p=>p.tipo==='emp'),'#c4b5fd'))+hero('h1','Em atraso',brl(vv),act.filter(L=>DE[L.id].vencidas).length+' contrato(s)');
+ $('#eG').innerHTML=gxEmp();
  const tot=sum(S.emprestimos.filter(L=>L.status!=='cancelado'&&!L.refinanciamento),L=>L.capital);
  $('#eK').innerHTML=[kpi('Total já emprestado',brl(tot),'histórico, sem renegociações'),kpi('Juros a receber',brl(sum(act,L=>DE[L.id].jurAberto)),'lucro previsto','gd'),kpi('A receber hoje',brl(sum(act,L=>DE[L.id].hoje?.rest||0)),fmtD(t)),kpi('Recebido hoje',brl(sum(pe.filter(p=>p.data===t),p=>p.valor)),'','ok'),
   kpi('Diários ativos',act.filter(L=>L.modalidade==='diaria').length,''),kpi('Semanais ativos',act.filter(L=>L.modalidade==='semanal').length,''),kpi('Mensais ativos',act.filter(L=>L.modalidade==='mensal').length,''),kpi('Quitados',S.emprestimos.filter(L=>DE[L.id]?.situacao==='quitado').length,'contratos encerrados','ok')].join('');
@@ -812,12 +947,13 @@ const tipoN=t=>t==='diaria'?30:t==='semanal'?8:t==='quinzenal'?4:t==='mensal'?6:
 const vencDe=(t,d)=>t==='diaria'?addDays(d,1):t==='semanal'?addDays(d,7):t==='quinzenal'?addDays(d,15):t==='mensal'?addMonths(d,1):d;
 
 VIEWS['ven-painel']={mount(v){v.innerHTML=`<header class="vh"><div><h1>Painel de vendas de iPhone</h1><p>Vendas na diária, parceladas e à vista, com troca: faturamento, lucro, recebimentos e estoque.</p></div><div class="acts"><a class="btn" href="#avaliacao">${ico('star')}Avaliar iPhone</a><a class="btn p" href="#ven-nova">${ico('cart')}Nova venda</a></div></header>
-<section class="heroes" id="vH"></section><section class="kpis" id="vK"></section>
+<section class="heroes" id="vH"></section><div id="vG"></div><section class="kpis" id="vK"></section>
 <section class="g2"><div class="card"><header><h2>Vendas por mês <small>valor total e lucro</small></h2></header><div class="ch"><canvas id="v1"></canvas></div></div><div class="card"><header><h2>Tipo de venda</h2></header><div class="ch"><canvas id="v2"></canvas></div></div></section>
 <section class="card"><header><h2>Diárias em andamento</h2><a class="btn sm" href="#ven-lista">Todas as vendas</a></header><div id="vD"></div></section>
 <section class="card"><header><h2>Lucro por modelo</h2></header><div id="vM"></div></section>`},
 update(){const t=todayISO(),mes=t.slice(0,7),vs_=S.vendas.filter(V=>V.status!=='cancelada'),vm=vs_.filter(V=>String(V.dataVenda).startsWith(mes)),act=vs_.filter(V=>DV[V.id]?.ativo),est=S.estoque.filter(i=>i.status==='estoque'),pv=S.pagamentos.filter(p=>p.tipo==='ven');
  $('#vH').innerHTML=hero('h4','Vendido no mês',brl(sum(vm,V=>V.total)),vm.length+' venda(s)',spark(recDias(14,p=>p.tipo==='ven'),'#c4b5fd'))+hero('h3','Lucro previsto no mês',brl(sum(vm,V=>DV[V.id].lucro)),'total − custo do aparelho')+hero('h2','A receber das vendas',brl(sum(act,V=>DV[V.id].saldo)),act.length+' venda(s) em andamento')+hero('h1','Em atraso',brl(sum(act,V=>DV[V.id].valorVencido)),act.filter(V=>DV[V.id].vencidas).length+' cliente(s)');
+ $('#vG').innerHTML=gxVen();
  $('#vK').innerHTML=[kpi('Recebido hoje',brl(sum(pv.filter(p=>p.data===t),p=>p.valor)),'','ok'),kpi('A receber hoje',brl(sum(act,V=>DV[V.id].hoje?.rest||0)),'diárias e parcelas do dia','gd'),kpi('Vendas na diária ativas',act.filter(V=>V.tipo==='diaria').length),kpi('Aguardando checklist',vs_.filter(V=>DV[V.id].situacao==='quitada').length,'quitadas, falta finalizar'),
   kpi('Aparelhos em estoque',est.length,'custo '+brl0(sum(est,i=>i.custo))),kpi('Entraram por troca',S.estoque.filter(i=>i.origem==='troca').length,'histórico'),kpi('Ticket médio',brl0(vs_.length?sum(vs_,V=>V.total)/vs_.length:0)),kpi('Lucro total previsto',brl0(sum(vs_,V=>DV[V.id].lucro)),vs_.length+' venda(s)','ok')].join('');
  const ms=lastMonths(12);chart('v1',{type:'bar',data:{labels:ms.map(mLabel),datasets:[{label:'Vendido',data:ms.map(m=>sum(vs_.filter(V=>String(V.dataVenda).startsWith(m)),V=>V.total)),backgroundColor:CC.inf,borderRadius:6},{label:'Lucro',data:ms.map(m=>sum(vs_.filter(V=>String(V.dataVenda).startsWith(m)),V=>DV[V.id].lucro)),backgroundColor:CC.gold,borderRadius:6}]},options:cOpts()});
@@ -1006,6 +1142,31 @@ function itemForm(it){it=it||{};const c=cfg(),t=todayISO();const box=modal(`<h2>
   if(await put('estoque',doc)){log(it.id?'alteração':'entrada','estoque',aparelhoTxt(doc)+' · '+(doc.imei||'')+' · custo '+brl(doc.custo));toast('Aparelho salvo');closeModal()}}}
 
 /* =====================================================================
+   GASTO × RETORNO · painel de empréstimos e painel de vendas
+   Só visualização: nada é gravado. Contratos e vendas canceladas ficam fora.
+   ===================================================================== */
+function gxEmp(){const ok=S.emprestimos.filter(L=>L.status!=='cancelado'&&DE[L.id]),novos=ok.filter(L=>!L.refinanciamento);
+ const G=sum(novos,L=>L.capital),Rc=sum(ok,L=>DE[L.id].recC),Rj=sum(ok,L=>DE[L.id].recJ),R=sum(ok,L=>DE[L.id].rec),A=sum(ok.filter(L=>DE[L.id].ativo),L=>DE[L.id].saldo);
+ const nc=S.emprestimos.filter(L=>L.status==='cancelado');
+ return gxHtml({G,R,A,tG:'Gasto · dinheiro emprestado',sG:novos.length+' contrato(s) · sem renegociações',sR:'capital '+brl0(Rc)+' · juros '+brl0(Rj),
+  nota:nc.length?nc.length+' contrato(s) cancelado(s) ('+brl0(sum(nc,L=>L.capital))+') não entram em nenhuma soma.':'',lG:'Emprestado',lR:'Recebido',lA:'A receber'})}
+function gxVen(){const ok=S.vendas.filter(V=>V.status!=='cancelada'&&DV[V.id]);
+ const G=sum(ok,V=>V.custo),Rd=sum(ok,V=>DV[V.id].rec),Rt=sum(ok,V=>+V.troca?.valor||0),R=r2(Rd+Rt),A=sum(ok.filter(V=>DV[V.id].ativo),V=>DV[V.id].saldo);
+ const nc=S.vendas.filter(V=>V.status==='cancelada'),est=S.estoque.filter(i=>i.status==='estoque');
+ return gxHtml({G,R,A,tG:'Gasto · custo dos aparelhos vendidos',sG:ok.length+' venda(s)'+(est.length?' · + '+brl0(sum(est,i=>i.custo))+' em estoque':''),sR:'dinheiro '+brl0(Rd)+(Rt?' · trocas '+brl0(Rt):''),
+  nota:(nc.length?nc.length+' venda(s) cancelada(s) não entram em nenhuma soma. ':'')+(est.length?'O estoque parado ('+est.length+' aparelho(s), custo '+brl0(sum(est,i=>i.custo))+') ainda não foi vendido e não entra no gasto acima.':''),lG:'Custo',lR:'Recebido',lA:'A receber'})}
+function gxHtml(o){const {G,R,A}=o,D=r2(R-G),F=r2(R+A),L=r2(F-G),mx=Math.max(G,F,1),pc=G>0?R/G:0,w=v=>Math.max(0,Math.min(100,v/mx*100)).toFixed(2);
+ const dif=D<0?['h7n','Falta recuperar do gasto',brl(-D),pctS(Math.min(1,pc),0)+' do gasto já voltou']:['h7p','Já voltou acima do gasto',brl(D),'o gasto já foi recuperado ('+pctS(pc,0)+')'];
+ return `<section class="heroes gxH">${hero('h5',o.tG,brl(G),o.sG)}${hero('h6','Já voltou para o caixa',brl(R),o.sR)}${hero(dif[0],dif[1],dif[2],dif[3])}${hero('h4','Se todos pagarem',brl(F),'lucro previsto '+brl(L))}</section>
+<section class="card gxC"><header><h2>Gasto × retorno <small>quanto saiu do caixa e quanto já voltou · sem cancelados</small></h2></header>
+<div class="gxB" role="img" aria-label="${esc(o.lG+' '+brl(G)+', '+o.lR+' '+brl(R)+', '+o.lA+' '+brl(A))}">
+<div class="gxR"><span class="gxL">${esc(o.lG)}</span><div class="gxT"><i class="gxG" style="width:${w(G)}%"></i></div><b>${brl(G)}</b></div>
+<div class="gxR"><span class="gxL">Retorno</span><div class="gxT"><i class="gxV" style="width:${w(R)}%"></i><i class="gxA" style="width:${w(A)}%"></i></div><b>${brl(F)}</b></div>
+<div class="gxM" style="left:calc(var(--gxl) + (100% - var(--gxl) - var(--gxr)) * ${w(G)/100})"><span>empate</span></div></div>
+<div class="gxLeg"><span><i class="gxG"></i>${esc(o.lG)} ${brl(G)}</span><span><i class="gxV"></i>${esc(o.lR)} ${brl(R)}</span><span><i class="gxA"></i>${esc(o.lA)} ${brl(A)}</span><span class="${D<0?'badc':'okc'}"><b>${D<0?'Faltam '+brl(-D)+' para empatar':'Lucro já no caixa: '+brl(D)}</b></span></div>
+${o.nota?`<p class="small muted" style="margin:10px 0 0">${esc(o.nota)}</p>`:''}</section>`}
+
+/* =====================================================================
    BANCO DE CLIENTES
    ===================================================================== */
 VIEWS.clientes={mount(v){v.innerHTML=`<header class="vh"><div><h1>Banco de clientes</h1><p>Cadastro único para empréstimos e vendas, com dados de segurança, referências, documentos e o histórico de cada pessoa.</p></div><div class="acts"><button class="btn" data-act="rep" data-r="clientes" data-f="xlsx">Excel</button><button class="btn p" data-act="cliNovo">${ico('plus')}Novo cliente</button></div></header>
@@ -1042,7 +1203,7 @@ function openCli(id){const draw=()=>{const c=cli(id);if(!c)return closeModal();c
  const atrH=cs.reduce((s,x)=>s+x.d.ps.filter(p=>p.atrasoPago).length,0),pgs=cs.reduce((s,x)=>s+x.d.ps.filter(p=>p.st==='paga').length,0),pont=pgs?Math.round((1-atrH/pgs)*100):null;
  const html=`<h2>${esc(c.nome)}${c.apelido?' <span class="muted" style="font-weight:600">“'+esc(c.apelido)+'”</span>':''}</h2><p class="muted" style="margin:0 0 10px">${c.risco?`<span class="chip ${RISCO[c.risco][0]}">${RISCO[c.risco][1]}</span> · `:''}${c.ativo===false?'<span class="chip mu">Inativo</span> · ':''}cliente desde ${fmtTs(c.createdAt).slice(0,10)}${c.origem?' · via '+esc(c.origem):''}</p>
 <div class="mini"><div><span>Em aberto</span><b class="gold">${brl(sum(cs,x=>x.d.ativo?x.d.saldo:0))}</b></div><div><span>Em atraso</span><b class="${cs.some(x=>x.d.vencidas)?'badc':''}">${brl(sum(cs,x=>x.d.valorVencido))}</b></div><div><span>Total já pago</span><b class="okc">${brl(sum(pays,p=>p.valor))}</b></div><div><span>Empréstimos</span><b>${cs.filter(x=>x.k==='emp').length}</b></div><div><span>Compras</span><b>${cs.filter(x=>x.k==='ven').length}</b></div><div><span>Pontualidade</span><b class="${pont!=null&&pont<80?'badc':'okc'}">${pont==null?'—':pont+'%'}</b></div>${c.limite?`<div><span>Limite sugerido</span><b>${brl(c.limite)}</b></div>`:''}</div>
-<div class="acts" style="margin-bottom:16px"><button class="btn p" data-act="novoEmpPara" data-id="${esc(id)}">${ico('plus')}Empréstimo</button><button class="btn p" data-act="novaVenPara" data-id="${esc(id)}">${ico('cart')}Venda</button><button class="btn" data-act="cliEd" data-id="${esc(id)}">${ico('edit')}Editar</button>${waNum(c.tel)?`<a class="btn" href="https://wa.me/${waNum(c.tel)}" target="_blank" rel="noopener">${ico('wa')}WhatsApp</a>`:''}<button class="btn" data-act="rep" data-r="cliente" data-f="pdf" data-id="${esc(id)}">${ico('print')}Ficha PDF</button>${ptBtnCli(c)}${c.ativo===false?`<button class="btn" data-act="cliAtv" data-id="${esc(id)}">Reativar</button>`:`<button class="btn" data-act="cliInat" data-id="${esc(id)}">Inativar</button>`}<button class="btn dg" data-act="cliDel" data-id="${esc(id)}">Excluir</button></div>
+<div class="acts" style="margin-bottom:16px"><button class="btn p" data-act="novoEmpPara" data-id="${esc(id)}">${ico('plus')}Empréstimo</button><button class="btn p" data-act="novaVenPara" data-id="${esc(id)}">${ico('cart')}Venda</button><button class="btn" data-act="cliEd" data-id="${esc(id)}">${ico('edit')}Editar</button>${waNum(c.tel)?`<a class="btn" href="https://wa.me/${waNum(c.tel)}" target="_blank" rel="noopener">${ico('wa')}WhatsApp</a>`:''}<button class="btn" data-act="rep" data-r="cliente" data-f="pdf" data-id="${esc(id)}">${ico('print')}Ficha PDF</button>${ptBtnCli(c)}${mpBtnCli(c)}${c.ativo===false?`<button class="btn" data-act="cliAtv" data-id="${esc(id)}">Reativar</button>`:`<button class="btn" data-act="cliInat" data-id="${esc(id)}">Inativar</button>`}<button class="btn dg" data-act="cliDel" data-id="${esc(id)}">Excluir</button></div>
 <div class="g2"><section class="card"><h2>Identificação e contato</h2><dl class="dl"><dt>CPF</dt><dd><span id="cpfV">${esc(maskCPF(c.cpf))}</span> <button class="btn xs" data-act="showCpf" data-id="${esc(id)}">Mostrar</button></dd><dt>RG</dt><dd>${esc([c.rg,c.rgOrg].filter(Boolean).join(' · ')||'—')}</dd><dt>Nascimento</dt><dd>${fmtD(c.nasc)}${c.nasc?' · '+Math.floor(diffDays(c.nasc,todayISO())/365.25)+' anos':''}</dd><dt>Mãe</dt><dd style="white-space:normal">${esc(c.mae||'—')}</dd><dt>WhatsApp</dt><dd>${waLink(c.tel)}</dd><dt>Telefone 2</dt><dd>${esc(c.tel2||'—')}</dd><dt>E-mail</dt><dd style="white-space:normal">${esc(c.email||'—')}</dd><dt>Instagram</dt><dd>${esc(c.insta||'—')}</dd></dl></section>
 <section class="card"><h2>Endereço e trabalho</h2><dl class="dl"><dt>Endereço</dt><dd style="white-space:normal">${esc([[c.endereco,c.numero].filter(Boolean).join(', '),c.comp].filter(Boolean).join(' · '))}</dd><dt>Bairro</dt><dd>${esc(c.bairro||'—')}</dd><dt>Cidade/UF</dt><dd>${esc([c.cidade,c.uf].filter(Boolean).join('/'))}${c.cep?' · '+esc(c.cep):''}</dd><dt>Referência do local</dt><dd style="white-space:normal">${esc(c.referenciaLocal||'—')}</dd><dt>Localização</dt><dd>${c.mapa&&/^https:\/\//.test(c.mapa)?`<a class="gold" href="${esc(c.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:'—'}</dd><dt>Profissão</dt><dd>${esc(c.profissao||'—')}</dd><dt>Trabalho</dt><dd style="white-space:normal">${esc(c.trabalho||'—')}</dd><dt>Renda</dt><dd>${c.renda?brl(c.renda):'—'}</dd></dl></section>
 <section class="card"><h2>Referências</h2><dl class="dl"><dt>${esc(c.referencia||'—')}${c.refPar?' ('+esc(c.refPar)+')':''}</dt><dd>${waLink(c.refTel)}</dd>${c.ref2?`<dt>${esc(c.ref2)}${c.ref2Par?' ('+esc(c.ref2Par)+')':''}</dt><dd>${waLink(c.ref2Tel)}</dd>`:''}<dt>Indicado por</dt><dd>${esc(c.indicador||'—')}</dd>${c.fiador?.tem?`<dt>Fiador</dt><dd style="white-space:normal">${esc(c.fiador.nome)}${c.fiador.parentesco?' ('+esc(c.fiador.parentesco)+')':''} · ${waLink(c.fiador.tel)}${c.fiador.cpf?' · CPF '+esc(maskCPF(c.fiador.cpf)):''}</dd>`:''}<dt>LGPD</dt><dd>${c.lgpd?'autorizado em '+fmtD(c.lgpdData):'sem registro'}</dd></dl>${c.obs?`<p class="small" style="white-space:pre-wrap">${esc(c.obs)}</p>`:''}</section>
@@ -1780,6 +1941,294 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'simLink':{const w=ptPronto()?window.open('about:blank','_blank'):null;const pr=await simSalvar();if(!pr){w&&w.close();return}await ptEnviarLink(pr,w);break}
  case 'propLink':{const p=S.propostas.find(x=>x.id===el.dataset.id);if(!p)return;const w=ptPronto()?window.open('about:blank','_blank'):null;await ptEnviarLink(p,w);break}
  }});
+
+/* =====================================================================
+   MAPA DE CLIENTES · cada cliente no endereço dele, com a situação
+   - pinos coloridos pela situação (atraso, hoje, em breve, em dia, sem contrato)
+   - satélite, mapa simplificado e ruas · painel do cliente · rota de cobrança
+   - localização automática pelo endereço (só o endereço sai do sistema, nunca nome ou CPF)
+   - a posição fica gravada no próprio cadastro (clientes/{id}.geo), cifrada como o resto
+   ===================================================================== */
+Object.assign(IC,{pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+ nav:'<path d="M3 11l18-8-8 18-2-8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ earth:'<circle cx="12" cy="12" r="9"/><path d="M4 9h5l2 3-2 3H5M14 4l1 4 4 1M15 20l-1-4 3-2h3"/>',pano:'<circle cx="12" cy="6" r="2.5"/><path d="M9 21v-6l-2-1 1-5h8l1 5-2 1v6"/>',
+ fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'});
+
+const MP={map:null,lay:null,mk:{},sel:null,adj:null,adjMk:null,rows:[],auto:true,prog:false,ro:null,
+ geo:{busy:false,pausa:0,fila:0,feitos:0,ok:0,nf:0,atual:'',t:0}};
+const MPC={lat:-8.7612,lng:-63.9004};/* Porto Velho */
+const UFN={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+const MPST={atraso:['bad','Em atraso'],hoje:['wrn','Vence hoje'],prox:['gd','Vence em breve'],emdia:['ok','Em dia'],quit:['inf','Quitado · sem contrato ativo'],sem:['mu','Sem contrato']};
+const MPPR={link:['ok','Pelo link de localização'],manual:['ok','Ajustada pela equipe'],exato:['ok','Pelo número da casa'],rua:['gd','Pela rua (confira a casa)'],bairro:['wrn','Aproximada pelo bairro'],cidade:['bad','Aproximada pela cidade']};
+const MPF=[['todos','Todos'],['atraso','Em atraso'],['hoje','Hoje e em breve'],['emdia','Em dia'],['sem','Sem contrato ativo'],['conf','Conferir posição']];
+const MPLAY=[['sat','Satélite'],['dark','Simplificado'],['rua','Ruas']];
+
+/* ---------- endereço: normalização ---------- */
+const mpTxt=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const mpTitle=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').split(' ').map((w,i)=>i&&/^(de|da|do|das|dos|e)$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+function mpCidade(c){const t=mpTxt(c.cidade);if(!t)return '';if(/^porto ?ve/.test(t)||t==='pvh')return 'Porto Velho';if(/^humait/.test(t))return 'Humaitá';return mpTitle(c.cidade)}
+function mpUf(c){const u=String(c.uf||'').trim().toUpperCase();if(UFN[u])return u;const ci=mpCidade(c);return ci==='Porto Velho'?'RO':ci==='Humaitá'?'AM':''}
+function mpNum(c){const n=String(c.numero||'').trim();return /^\d{1,6}[a-zA-Z]?$/.test(n)&&!/^0+$/.test(n)?n:''}
+function mpRua(c){let s=String(c.endereco||'').replace(/\s+/g,' ').trim(),n=mpNum(c);
+ s=s.replace(/[\s,–-]*\bs\/?n\b\.?$/i,'').replace(/[\s,]*\b(n[º°o]?\.?|n[uú]mero)\s*\d*\s*$/i,'');
+ s=s.replace(/[\s,–-]*\b(quadra|qd|lote|lt|casa)\.?\s*\d+[a-z]?$/i,'');
+ s=s.replace(/[\s,]+(n[º°]\s*)?\d{3,6}[a-z]?$/i,'');
+ if(n&&new RegExp('[\\s,]+'+n.replace(/[^\w]/g,'')+'$','i').test(s))s=s.replace(new RegExp('[\\s,]+'+n.replace(/[^\w]/g,'')+'$','i'),'');
+ s=s.replace(/^av\.?\s+/i,'Avenida ').replace(/^r\.?\s+/i,'Rua ').replace(/^rod\.?\s+/i,'Rodovia ').replace(/^tv\.?\s+/i,'Travessa ').replace(/^al\.?\s+/i,'Alameda ').replace(/[\s,–-]+$/,'');
+ return mpTitle(s)}
+const mpAk=c=>mpTxt([c.endereco,c.numero,c.bairro,c.cidade,c.uf,onlyD(c.cep),c.mapa].join('|'));
+const mpOkLL=(a,b)=>typeof a==='number'&&typeof b==='number'&&isFinite(a)&&isFinite(b)&&a>-34.5&&a<6&&b>-75&&b<-28;
+function mpLL(s){s=String(s||'').trim();if(!s)return null;let u=s;try{u=decodeURIComponent(s)}catch(e){}
+ const P=[/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/,/[?&](?:q|query|ll|destination|daddr|center|sll|viewpoint)=(?:loc:)?\s*(-?\d{1,2}\.\d+)\s*,\s*\+?(-?\d{1,3}\.\d+)/i,/\/(?:place|search|dir)\/(?:[^/@]*\/)?\s*(-?\d{1,2}\.\d+)\s*,\s*\+?(-?\d{1,3}\.\d+)/,/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/,/^(-?\d{1,2}\.\d+)\s*[,; ]\s*(-?\d{1,3}\.\d+)$/];
+ for(const p of P){const m=u.match(p);if(m){const lat=+m[1],lng=+m[2];if(mpOkLL(lat,lng))return{lat,lng}}}return null}
+function mpKm(a,b){const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const mpTem=c=>!!(mpLL(c.mapa)||(String(c.endereco||'').trim()&&mpCidade(c)));
+function mpPend(c){if(!c||c.ativo===false||!mpTem(c))return false;const g=c.geo,ak=mpAk(c);if(!g)return true;
+ if(g.ak===ak)return !!g.falha&&Date.now()-(+g.ts||0)>7*864e5;return g.fonte!=='manual'}
+const mpAlerta=c=>!!(c?.geo&&!c.geo.falha&&c.geo.fonte==='manual'&&c.geo.ak!==mpAk(c));
+const mpGeoOk=c=>c?.geo&&!c.geo.falha&&mpOkLL(c.geo.lat,c.geo.lng)?c.geo:null;
+
+/* ---------- localização pelo endereço (OpenStreetMap · BrasilAPI · Photon) ---------- */
+const MPH={},MPCACHE={};
+async function mpGet(url,host,gap){const w=Math.max(0,(MPH[host]||0)+gap-Date.now());MPH[host]=Date.now()+w;if(w)await new Promise(r=>setTimeout(r,w));
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch(url,{signal:ctl.signal,referrerPolicy:'strict-origin-when-cross-origin'});
+  if(r.status===429||r.status===403||r.status>=500)throw Object.assign(new Error('rede'),{rede:true});if(!r.ok)return null;return await r.json()}
+ catch(e){if(e.rede||e.name==='AbortError'||e instanceof TypeError)throw Object.assign(new Error('rede'),{rede:true});return null}finally{clearTimeout(tm)}}
+const NOM='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&countrycodes=br&accept-language=pt-BR&';
+const mpEnc=encodeURIComponent;
+async function mpNom(qs){const k='n|'+qs;if(k in MPCACHE)return MPCACHE[k];const j=await mpGet(NOM+qs,'nom',1150);const out=Array.isArray(j)?j:[];MPCACHE[k]=out;return out}
+function mpPrNom(r){const a=r.address||{},rk=+r.place_rank||0,ty=r.addresstype||r.type||'';
+ if(a.house_number&&rk>=28)return 'exato';if(r.category==='highway'||ty==='road'||(rk>=26&&rk<=27))return 'rua';if(rk>=28)return 'exato';
+ if(rk>=16)return 'bairro';return 'cidade'}
+const mpBaiDe=a=>mpTxt([a?.suburb,a?.neighbourhood,a?.quarter,a?.city_district,a?.residential,a?.hamlet].filter(Boolean).join(' '));
+async function mpCity(cid,uf){if(cid==='Porto Velho')return {...MPC};const k='c|'+cid+'|'+uf;if(k in MPCACHE)return MPCACHE[k];
+ const rs=await mpNom('city='+mpEnc(cid)+(UFN[uf]?'&state='+mpEnc(UFN[uf]):'')+'&country=Brasil');
+ const r=rs.find(x=>+x.place_rank>=8&&+x.place_rank<=18&&mpOkLL(+x.lat,+x.lon));let o=r?{lat:+r.lat,lng:+r.lon}:null;
+ MPCACHE[k]=o;return o}
+async function mpBairro(bai,cid,uf,C){const k='b|'+mpTxt(bai)+'|'+cid;if(k in MPCACHE)return MPCACHE[k];
+ const rs=await mpNom('q='+mpEnc([bai,cid,uf?UFN[uf]:'','Brasil'].filter(Boolean).join(', ')));const bt=mpTxt(bai);
+ const r=rs.find(x=>{const rk=+x.place_rank||0,p={lat:+x.lat,lng:+x.lon};if(!mpOkLL(p.lat,p.lng)||(C&&mpKm(p,C)>40))return false;if(!(rk>=14&&rk<=25&&x.category!=='highway'))return false;const nm=mpTxt(x.name||'');return !nm||nm.includes(bt)||bt.includes(nm)||mpBaiDe(x.address).includes(bt)});
+ const o=r?{lat:+r.lat,lng:+r.lon}:null;MPCACHE[k]=o;return o}
+async function mpGeocode(c){const ll=mpLL(c.mapa);if(ll)return{...ll,prec:'link',src:'link'};
+ const cid=mpCidade(c),uf=mpUf(c),rua=mpRua(c),num=mpNum(c),bai=mpTitle(c.bairro),bt=mpTxt(bai);if(!cid)return null;
+ const C=await mpCity(cid,uf),B=bai?await mpBairro(bai,cid,uf,C):null,perto=p=>C?mpKm(p,C)<=40:true,cand=[];
+ const add=(p,prec,src,bm)=>{if(mpOkLL(p.lat,p.lng)&&perto(p))cand.push({...p,prec,src,bm:!!bm})};
+ if(rua&&rua.length>=3){
+  let rs=await mpNom('street='+mpEnc((num?num+' ':'')+rua)+'&city='+mpEnc(cid)+(UFN[uf]?'&state='+mpEnc(UFN[uf]):''));
+  if(!rs.some(r=>['exato','rua'].includes(mpPrNom(r))))rs=rs.concat(await mpNom('q='+mpEnc([rua+(num?', '+num:''),bai,cid+(uf?' - '+uf:''),'Brasil'].filter(Boolean).join(', '))));
+  for(const r of rs){const pr=mpPrNom(r);if(pr==='exato'||pr==='rua')add({lat:+r.lat,lng:+r.lon},pr,'osm',bt&&mpBaiDe(r.address).includes(bt))}
+  const cep=onlyD(c.cep);
+  if(!cand.length&&cep.length===8&&!/000$/.test(cep)){const j=await mpGet('https://brasilapi.com.br/api/cep/v2/'+cep,'bra',350);const co=j?.location?.coordinates;
+   if(co&&co.latitude&&co.longitude)add({lat:+co.latitude,lng:+co.longitude},'rua','cep',bt&&mpTxt(j.neighborhood).includes(bt))}
+  if(!cand.length){const j=await mpGet('https://photon.komoot.io/api/?limit=8&q='+mpEnc([rua+(num?' '+num:''),bai,cid].filter(Boolean).join(', '))+(C?'&lat='+C.lat+'&lon='+C.lng:''),'pho',400);
+   for(const f of j?.features||[]){const pp=f.properties||{},g=f.geometry?.coordinates;if(!g)continue;const rd=pp.osm_key==='highway'||pp.street;if(!rd)continue;
+    add({lat:+g[1],lng:+g[0]},pp.housenumber&&num&&String(pp.housenumber)===num?'exato':'rua','pho',bt&&mpTxt([pp.district,pp.locality,pp.name].join(' ')).includes(bt))}}}
+ if(cand.length){const sc=p=>(B?mpKm(p,B):0)-(p.bm?3:0)-(p.prec==='exato'?.6:0);cand.sort((a,b)=>sc(a)-sc(b));const best=cand[0];
+  if(!(B&&!best.bm&&mpKm(best,B)>4.5))return best}/* rua com o mesmo nome em outro bairro: fica no bairro */
+ if(B)return{...B,prec:'bairro',src:'osm'};if(C)return{...C,prec:'cidade',src:'osm'};return null}
+
+/* ---------- trabalho em segundo plano: localiza quem ainda não está no mapa ---------- */
+function mpTick(){if(!LOGGED||!loaded())return;clearTimeout(MP.geo.t);MP.geo.t=setTimeout(()=>mpWork().catch(e=>console.error(e)),1800)}
+async function mpWork(force){const G=MP.geo;if(G.busy||!LOGGED||!loaded())return;if(!force&&Date.now()<G.pausa)return;
+ const fila=S.clientes.filter(mpPend);G.fila=fila.length;if(!fila.length){mpProg();return}
+ G.busy=true;G.feitos=0;G.ok=0;G.nf=0;G.pausa=0;let rede=false;mpProg();
+ try{for(const c0 of fila){if(!LOGGED)break;const c=cli(c0.id);if(!mpPend(c)){G.feitos++;continue}G.atual=c.nome||'';mpProg();
+   let r=null;try{r=await mpGeocode(c)}catch(e){if(e.rede){rede=true;break}console.error(e)}
+   const now=cli(c.id);if(!now||mpAk(now)!==mpAk(c)||!mpPend(now)){G.feitos++;continue}/* o cadastro mudou durante a busca: entra na próxima rodada */
+   const ak=mpAk(now),geo=r?{lat:+(+r.lat).toFixed(6),lng:+(+r.lng).toFixed(6),prec:r.prec,fonte:r.prec==='link'?'link':'auto',src:r.src,ak,ts:Date.now()}:{falha:true,ak,ts:Date.now()};
+   if(await put('clientes',{...now,geo})){G.feitos++;r?G.ok++:G.nf++}else{rede=true;break}}}
+ finally{G.busy=false;G.atual='';if(rede){G.pausa=Date.now()+120000;setTimeout(mpTick,121000)}
+  if(G.ok||G.nf)log('alteração','cliente','Mapa: '+G.ok+' endereço(s) localizado(s)'+(G.nf?' · '+G.nf+' sem resultado (marcar no mapa)':''));G.fila=S.clientes.filter(mpPend).length;mpProg();refresh()}}
+async function mpRefaz(id){const G=MP.geo;if(G.busy)return toast('Aguarde: o mapa está localizando os endereços','err');const c=cli(id);if(!c)return;if(!mpTem(c))return toast('Cadastro sem endereço. Edite o cliente ou marque no mapa.','err');
+ G.busy=true;mpProg();let r=null;try{r=await mpGeocode(c)}catch(e){G.busy=false;mpProg();return toast('Sem conexão com o serviço de mapas. Tente de novo em instantes.','err')}
+ G.busy=false;const now=cli(id);if(!now)return;const ak=mpAk(now);
+ if(!r){await put('clientes',{...now,geo:{falha:true,ak,ts:Date.now()}});mpProg();return toast('Endereço não encontrado. Use “Marcar no mapa” para pôr o ponto na casa.','err')}
+ if(await put('clientes',{...now,geo:{lat:+(+r.lat).toFixed(6),lng:+(+r.lng).toFixed(6),prec:r.prec,fonte:r.prec==='link'?'link':'auto',src:r.src,ak,ts:Date.now()}})){log('alteração','cliente','Mapa: localizado pelo endereço · '+now.nome);toast('Localizado: '+MPPR[r.prec][1].toLowerCase());if(cur==='mapa')mpSel(id,true)}mpProg()}
+
+/* ---------- situação de cada cliente ---------- */
+function mpRows(){const by={};for(const x of contas())(by[x.cliId]??=[]).push(x);const t=todayISO(),t7=addDays(t,7);const pg={};for(const p of S.pagamentos)if(!pg[p.clienteId]||String(p.data)>String(pg[p.clienteId].data))pg[p.clienteId]=p;
+ return S.clientes.map(c=>{const cs=by[c.id]||[],at=cs.filter(x=>x.d.ativo);
+  const venc=sum(at,x=>x.d.valorVencido),dias=at.reduce((m,x)=>Math.max(m,x.d.maxAtraso||0),0),hoje=sum(at,x=>x.d.hoje?.rest||0);
+  const ps=at.flatMap(x=>x.d.ps.filter(p=>!(x.k==='ven'&&p.n===0)).map(p=>({...p,x})));
+  const up=ps.filter(p=>p.rest>0.004&&p.venc>=t).sort((a,b)=>a.venc.localeCompare(b.venc))[0]||null;
+  let st='sem';if(venc>0.004||at.some(x=>x.d.vencidas))st='atraso';else if(hoje>0.004)st='hoje';else if(ps.some(p=>p.st==='proxima'))st='prox';else if(at.length)st='emdia';else if(cs.some(x=>/^(quitado|quitada|finalizada)$/.test(x.d.situacao)))st='quit';
+  const g=mpGeoOk(c);
+  return{c,id:c.id,cs,at,st,venc,dias,hoje,up,saldo:sum(at,x=>x.d.saldo),sete:sum(ps.filter(p=>p.rest>0.004&&p.venc>t&&p.venc<=t7),p=>p.rest),
+   fim:ps.filter(p=>p.rest>0.004).reduce((m,p)=>p.venc>m?p.venc:m,''),pagas:ps.filter(p=>p.st==='paga').length,tot:ps.length,ult:pg[c.id]||null,
+   g,aprox:!!g&&(g.prec==='bairro'||g.prec==='cidade'),alerta:mpAlerta(c),pend:mpPend(c),fal:!!(c.geo?.falha&&c.geo.ak===mpAk(c)),sEnd:!mpTem(c),k:new Set(cs.map(x=>x.k))}})}
+const MPORD={atraso:0,hoje:1,prox:2,emdia:3,quit:4,sem:5};
+const mpOrd=(a,b)=>MPORD[a.st]-MPORD[b.st]||b.dias-a.dias||b.venc-a.venc||String(a.c.nome).localeCompare(String(b.c.nome),'pt-BR');
+function mpFOk(r,f){return f==='todos'||(f==='atraso'&&r.st==='atraso')||(f==='hoje'&&(r.st==='hoje'||r.st==='prox'))||(f==='emdia'&&r.st==='emdia')||(f==='sem'&&(r.st==='quit'||r.st==='sem'))||(f==='conf'&&(!r.g||r.aprox||r.alerta))}
+function mpBase(rows){const q=mpTxt(VS.mpB||''),qd=onlyD(VS.mpB||''),o=VS.mpO||'',ba=VS.mpBa||'';
+ return rows.filter(r=>(VS.mpI||r.c.ativo!==false)&&(!o||r.k.has(o))&&(!ba||mpTxt(r.c.bairro)===ba)&&(!q||mpTxt([r.c.nome,r.c.apelido,r.c.bairro,r.c.endereco,r.c.referenciaLocal].join(' ')).includes(q)||(qd.length>=4&&onlyD(r.c.tel).includes(qd))))}
+const mpIni=n=>{const p=String(n||'?').trim().split(/\s+/).filter(Boolean);return ((p[0]?.[0]||'?')+(p.length>1?p[p.length-1][0]:'')).toUpperCase()};
+function mpLinha(r){switch(r.st){case 'atraso':return r.dias+' dia'+(r.dias===1?'':'s')+' · '+brl(r.venc);case 'hoje':return 'hoje · '+brl(r.hoje);case 'prox':return 'vence '+fmtDs(r.up?.venc)+' · '+brl(r.up?.rest);case 'emdia':return 'em dia · saldo '+brl(r.saldo);case 'quit':return 'quitado';default:return 'sem contrato'}}
+
+/* ---------- Leaflet (carregado só ao abrir o mapa) ---------- */
+let mpLoad=null;
+function mpLeaflet(){if(window.L?.map)return Promise.resolve(window.L);if(mpLoad)return mpLoad;
+ const V='leaflet@1.9.4/dist/',CDN=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'],SJ='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',SC='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+ const tag=(i,css)=>new Promise((res,rej)=>{const e=document.createElement(css?'link':'script');if(css){e.rel='stylesheet';e.href=CDN[i]+V+'leaflet.css'}else e.src=CDN[i]+V+'leaflet.js';e.integrity=css?SC:SJ;e.crossOrigin='anonymous';e.onload=()=>res();e.onerror=()=>{e.remove();rej(new Error('cdn'))};document.head.append(e)});
+ if(!document.querySelector('link[href*="leaflet.css"]'))tag(0,1).catch(()=>tag(1,1)).catch(()=>{});
+ mpLoad=tag(0).catch(()=>tag(1)).then(()=>{if(!window.L?.map)throw new Error('leaflet');return window.L}).catch(e=>{mpLoad=null;throw e});return mpLoad}
+function mpLayer(k){const L=window.L;if(!MP.map||!L)return;VS.mpLay=k;if(MP.lay){MP.map.removeLayer(MP.lay);MP.lay=null}
+ const o={maxZoom:21};
+ MP.lay=k==='dark'?L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{...o,subdomains:'abcd',maxNativeZoom:20,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'})
+  :k==='rua'?L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{...o,subdomains:'abcd',maxNativeZoom:20,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'})
+  :L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{...o,maxNativeZoom:19,attribution:'Imagens © Esri, Maxar, Earthstar Geographics · endereços © OpenStreetMap'}),
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{...o,maxNativeZoom:19,opacity:.7}),
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{...o,maxNativeZoom:19})]);
+ MP.lay.addTo(MP.map);$('#mpM')?.classList.toggle('sat',k==='sat');$$('#mpLay button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function mpInit(){const L=window.L,el=$('#mpM');if(!L||!el)return;mpKill();
+ MP.map=L.map(el,{zoomControl:false,maxZoom:21,minZoom:4,worldCopyJump:false,tapTolerance:18}).setView([MPC.lat,MPC.lng],12);
+ L.control.zoom({position:'bottomright',zoomInTitle:'Aproximar',zoomOutTitle:'Afastar'}).addTo(MP.map);L.control.scale({position:'bottomleft',imperial:false}).addTo(MP.map);
+ MP.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+ mpLayer(VS.mpLay||'sat');MP.auto=true;MP.map.on('dragstart',()=>{MP.auto=false});MP.map.on('zoomstart',()=>{if(!MP.prog)MP.auto=false});
+ MP.map.on('click',e=>{if(MP.adj)mpAdjMove(e.latlng)});MP.map.on('zoomend',()=>mpDraw());
+ try{MP.ro=new ResizeObserver(()=>MP.map?.invalidateSize());MP.ro.observe(el)}catch(e){}
+ $('#mpLoad')?.remove();VIEWS.mapa.update()}
+function mpKill(){try{MP.ro?.disconnect()}catch(e){}MP.ro=null;if(MP.map){try{MP.map.remove()}catch(e){}}MP.map=null;MP.lay=null;MP.mk={};MP.adjMk=null;MP.adj=null}
+function mpIcon(r,sel){return window.L.divIcon({className:'mpIc',html:`<span class="mpPin mps-${r.st}${r.aprox?' aprox':''}${r.alerta?' alerta':''}${sel?' sel':''}"><i></i></span>`,iconSize:[30,30],iconAnchor:[15,15],tooltipAnchor:[0,-14]})}
+function mpSync(rows){MP.cur=rows;mpDraw()}
+const MPW={atraso:5,hoje:4,prox:3,emdia:2,quit:1,sem:0};
+function mpDraw(){const L=window.L;if(!MP.map||!L)return;const rows=(MP.cur||[]).filter(r=>r.g),z=MP.map.getZoom(),vis=new Set(),pos={},grp={};
+ for(const r of rows){const k=r.g.lat.toFixed(5)+','+r.g.lng.toFixed(5);(grp[k]??=[]).push(r)}
+ for(const k in grp){const g=grp[k].sort((a,b)=>String(a.id).localeCompare(String(b.id)));g.forEach((r,i)=>{let lat=r.g.lat,lng=r.g.lng;
+   if(g.length>1){const a=2*Math.PI*i/g.length,d=.00008*Math.max(1,g.length/6);lat+=d*Math.cos(a);lng+=d*Math.sin(a)/Math.cos(lat*Math.PI/180)}pos[r.id]=[lat,lng]})}/* mesmo endereço: abre em roda */
+ const cl=[];
+ if(z<16&&rows.length>1){const R=z<13?40:34;for(const r of rows.slice().sort(mpOrd)){const pt=MP.map.project(pos[r.id],z);if(r.id===MP.sel){cl.push({m:[r],pt,fix:1});continue}
+   let best=null,bd=R;for(const c of cl){if(c.fix)continue;const d=pt.distanceTo(c.pt);if(d<bd){bd=d;best=c}}if(best)best.m.push(r);else cl.push({m:[r],pt})}}/* pontos muito próximos na tela viram um grupo com o número de clientes */
+ else for(const r of rows)cl.push({m:[r]});
+ for(const c of cl){if(c.m.length===1){const r=c.m[0],[lat,lng]=pos[r.id],key='p:'+r.id;vis.add(key);const sel=MP.sel===r.id,sig=r.st+(r.aprox?'a':'')+(r.alerta?'!':'')+(sel?'s':''),tip=`<b>${esc(r.c.nome)}</b><span>${esc(mpLinha(r))}</span>`;let m=MP.mk[key];
+   if(!m){m=L.marker([lat,lng],{icon:mpIcon(r,sel),title:r.c.nome,alt:r.c.nome,riseOnHover:true,keyboard:true});m.on('click',()=>mpSel(r.id,false));m.bindTooltip(tip,{direction:'top',className:'mpTip',opacity:1});m._sig=sig;m.addTo(MP.map);MP.mk[key]=m}
+   else{const p=m.getLatLng();if(Math.abs(p.lat-lat)>1e-7||Math.abs(p.lng-lng)>1e-7)m.setLatLng([lat,lng]);if(m._sig!==sig){m.setIcon(mpIcon(r,sel));m._sig=sig}m.setTooltipContent(tip)}
+   m.setZIndexOffset(sel?3000:{atraso:600,hoje:400,prox:300,emdia:200}[r.st]||0);continue}
+  const ids=c.m.map(r=>r.id).sort(),key='c:'+ids.join(','),n=c.m.length,w=c.m.reduce((a,r)=>MPW[r.st]>MPW[a]?r.st:a,'sem'),na=c.m.filter(r=>r.st==='atraso').length;vis.add(key);
+  const lat=c.m.reduce((s,r)=>s+pos[r.id][0],0)/n,lng=c.m.reduce((s,r)=>s+pos[r.id][1],0)/n,sz=n<10?38:n<30?46:54,sig=w+n+'|'+na;
+  const tip=`<b>${n} clientes</b><span>${na?na+' em atraso · ':''}toque para aproximar</span>`;let m=MP.mk[key];
+  const icon=()=>L.divIcon({className:'mpIc',html:`<span class="mpCl mps-${w}" data-n="${n}" style="width:${sz}px;height:${sz}px"><b>${n}</b>${na&&na<n?`<em>${na}</em>`:''}</span>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],tooltipAnchor:[0,-sz/2]});
+  if(!m){m=L.marker([lat,lng],{icon:icon(),keyboard:true,title:n+' clientes',riseOnHover:true});m.on('click',()=>{const b=L.latLngBounds(c.m.map(r=>pos[r.id]));MP.auto=false;MP.prog=true;if(b.getNorthEast().distanceTo(b.getSouthWest())<25)MP.map.setView(b.getCenter(),18);else MP.map.fitBounds(b,{padding:[70,70],maxZoom:18});setTimeout(()=>{MP.prog=false},400)});m.bindTooltip(tip,{direction:'top',className:'mpTip',opacity:1});m._sig=sig;m.addTo(MP.map);MP.mk[key]=m}
+  else{m.setLatLng([lat,lng]);if(m._sig!==sig){m.setIcon(icon());m._sig=sig}m.setTooltipContent(tip)}
+  m.setZIndexOffset(700+n)}
+ for(const k in MP.mk)if(!vis.has(k)){MP.mk[k].remove();delete MP.mk[k]}}
+function mpFit(rows,force){if(!MP.map)return;const pts=rows.filter(r=>r.g).map(r=>[r.g.lat,r.g.lng]);MP.prog=true;
+ try{if(!pts.length)MP.map.setView([MPC.lat,MPC.lng],12);else if(pts.length===1)MP.map.setView(pts[0],17);else MP.map.fitBounds(window.L.latLngBounds(pts),{padding:[46,46],maxZoom:16})}finally{setTimeout(()=>{MP.prog=false},350)}if(force)MP.auto=true}
+
+/* ---------- tela ---------- */
+VIEWS.mapa={mount(v){mpKill();MP.sel=VS.mpSel||null;VS.mpSel=null;MP._flown=false;
+ v.innerHTML=`<header class="vh"><div><h1>Mapa de clientes</h1><p>Cada cliente no endereço do cadastro, na cor da situação. Toque num ponto para ver quanto deve, as próximas parcelas, o WhatsApp e a rota. Clientes novos entram sozinhos.</p></div><div class="acts"><div class="seg" id="mpLay" role="group" aria-label="Tipo de mapa">${MPLAY.map(([k,l])=>`<button data-act="mpLay" data-k="${k}" class="${(VS.mpLay||'sat')===k?'on':''}">${l}</button>`).join('')}</div><button class="btn" data-act="mpFit">${ico('fit')}Enquadrar</button><button class="btn p" data-act="mpRota">${ico('nav')}Rota de cobrança</button></div></header>
+<div class="mpk" id="mpK" role="group" aria-label="Filtrar por situação"></div>
+<div class="bar mpBar"><label class="grow">Pesquisar<input id="mpB" placeholder="Nome, apelido, rua, bairro ou telefone" value="${esc(vs('mpB',''))}" autocomplete="off"></label><label>Origem<select id="mpO">${opt('','Empréstimos e vendas',vs('mpO',''))}${opt('emp','Só empréstimos',VS.mpO)}${opt('ven','Só vendas de iPhone',VS.mpO)}</select></label><label>Bairro<select id="mpBa"></select></label><label class="mpChk"><input type="checkbox" id="mpI"${VS.mpI?' checked':''}> Incluir inativos</label></div>
+<div class="mpW"><div class="mpMap" id="mpWrap"><div id="mpM" class="sat" role="region" aria-label="Mapa"></div><div class="mpLoad" id="mpLoad"><span class="mpSpin"></span>Carregando mapa…</div>
+<div class="mpGeo" id="mpGeo" hidden></div><div class="mpAdj" id="mpAdj" hidden></div><aside class="mpP" id="mpP" hidden aria-live="polite"></aside>
+<div class="mpLeg">${['atraso','hoje','prox','emdia','quit','sem'].map(s=>`<span><i class="mpd mps-${s}"></i>${esc(s==='quit'?'Quitado':MPST[s][1])}</span>`).join('')}<span><i class="mpd mps-dash"></i>Posição aproximada</span></div></div>
+<aside class="card mpL" id="mpL"></aside></div>`;
+ const mpFl=()=>{VS.mpB=$('#mpB').value;VS.mpO=$('#mpO').value;VS.mpBa=$('#mpBa').value;MP.auto=true;VIEWS.mapa.update()};$('#mpB').oninput=mpFl;$('#mpO').onchange=mpFl;$('#mpBa').onchange=mpFl;
+ $('#mpI').onchange=e=>{VS.mpI=e.target.checked;VIEWS.mapa.update()};
+ mpLeaflet().then(()=>{if(cur==='mapa'&&$('#mpM'))mpInit()}).catch(()=>{const l=$('#mpLoad');if(l)l.innerHTML=`<div><b>Não foi possível carregar o mapa.</b><span class="sub">Confira a internet e tente de novo. A lista ao lado continua funcionando.</span><button class="btn sm" data-act="mpRetryLoad" style="margin-top:10px">Tentar de novo</button></div>`})},
+update(){const all=mpRows(),base=mpBase(all),f=VS.mpF||'todos',rows=base.filter(r=>mpFOk(r,f)).sort(mpOrd);MP.rows=all;
+ const n=k=>base.filter(r=>mpFOk(r,k));const at=n('atraso'),hj=n('hoje'),cf=n('conf');
+ const sub={todos:base.filter(r=>r.g).length+' no mapa',atraso:brl0(sum(at,r=>r.venc)),hoje:brl0(sum(hj,r=>r.st==='hoje'?r.hoje:r.up?.rest||0)),emdia:'',sem:'',conf:''};
+ const kh=MPF.map(([k,l])=>`<button data-act="mpF" data-f="${k}" class="${f===k?'on':''}" aria-pressed="${f===k}"><i class="mpd mps-${k==='hoje'?'hoje':k==='sem'?'sem':k==='conf'?'conf':k==='todos'?'todos':k}"></i>${esc(l)} <b>${n(k).length}</b>${sub[k]?`<small>${esc(sub[k])}</small>`:''}</button>`).join('');const ke=$('#mpK');if(ke._h!==kh){ke.innerHTML=kh;ke._h=kh}
+ const bs={};for(const r of all){if(!(VS.mpI||r.c.ativo!==false))continue;const k=mpTxt(r.c.bairro);if(!k)continue;(bs[k]??={n:0,f:{}}).n++;const t=mpTitle(r.c.bairro);bs[k].f[t]=(bs[k].f[t]||0)+1}
+ const bo=Object.entries(bs).map(([k,o])=>[k,Object.entries(o.f).sort((a,b)=>b[1]-a[1])[0][0],o.n]).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+ const sb=$('#mpBa');const sbh=opt('','Todos os bairros',VS.mpBa||'')+bo.map(([k,t,c])=>opt(k,t+' ('+c+')',VS.mpBa||'')).join('');if(sb&&document.activeElement!==sb&&sb._h!==sbh){sb.innerHTML=sbh;sb._h=sbh}
+ const sem=rows.filter(r=>!r.g),com=rows.filter(r=>r.g);
+ const row=r=>`<button class="mpRow${MP.sel===r.id?' on':''}" data-act="mpSel" data-id="${esc(r.id)}"><i class="mpd mps-${r.st}"></i><span class="mpRt"><b>${esc(r.c.nome)}</b><small>${esc(mpTitle(r.c.bairro)||'—')} · ${esc(mpLinha(r))}</small></span>${!r.g?`<span class="chip ${r.pend?'gd':'mu'}">${r.pend?'localizando':r.sEnd?'sem endereço':'sem ponto'}</span>`:r.alerta?'<span class="chip wrn">conferir</span>':r.aprox?'<span class="chip wrn">aprox.</span>':''}</button>`;
+ const lh=`<header><h2>${esc(MPF.find(x=>x[0]===f)[1])} <small>${rows.length} cliente(s)</small></h2></header>${rows.length?'':'<div class="empty">Ninguém com esses filtros.</div>'}${com.map(row).join('')}${sem.length?`<div class="mpSec">Sem ponto no mapa · ${sem.length}</div>${sem.map(row).join('')}`:''}`;const le=$('#mpL');if(le._h!==lh){le.innerHTML=lh;le._h=lh}
+ if(MP.map){mpSync(rows);if(MP.auto&&!MP.sel&&!MP.adj)mpFit(rows)}
+ if(MP.sel){const r=all.find(x=>x.id===MP.sel);if(r&&!MP.adj)mpPanel(r);else if(!r)mpClose()}else $('#mpP').hidden=true;
+ if(MP.sel&&MP.map&&!MP._flown){MP._flown=true;const r=all.find(x=>x.id===MP.sel);if(r?.g){MP.prog=true;MP.map.setView([r.g.lat,r.g.lng],18);setTimeout(()=>{MP.prog=false},350);MP.auto=false}}
+ if(MP.adj)mpAdjBar();mpProg()}};
+
+function mpProg(){const el=$('#mpGeo');if(!el)return;const G=MP.geo;
+ if(G.busy){el.hidden=false;const p=G.fila?Math.min(100,Math.round(G.feitos/G.fila*100)):0;el.innerHTML=`<span class="mpSpin"></span><div><b>Localizando endereços no mapa · ${G.feitos} de ${G.fila}</b><span class="sub">${esc(G.atual)}</span><div class="mpBarP"><i style="width:${p}%"></i></div></div>`}
+ else if(G.pausa>Date.now()&&G.fila){el.hidden=false;el.innerHTML=`<div><b>Serviço de endereços indisponível agora</b><span class="sub">${G.fila} cliente(s) aguardando. Nova tentativa automática em 2 minutos.</span></div><button class="btn xs" data-act="mpGeoNow">Tentar agora</button>`}
+ else el.hidden=true}
+
+/* ---------- painel do cliente ---------- */
+function mpSel(id,fly){MP.sel=id;MP._flown=true;const r=MP.rows.find(x=>x.id===id);if(!r)return;if(MP.adj)mpAdjOff();
+ if(MP.map){mpSync(mpBase(MP.rows).filter(x=>mpFOk(x,VS.mpF||'todos')||x.id===id));if(r.g){MP.prog=true;const z=MP.map.getZoom();MP.map.flyTo([r.g.lat,r.g.lng],fly===false?Math.max(z,16):Math.max(z,18),{duration:.7});setTimeout(()=>{MP.prog=false},900);MP.auto=false}}
+ $$('.mpRow').forEach(b=>b.classList.toggle('on',b.dataset.id===id));mpPanel(r);$('#mpP').scrollTop=0;
+ if(window.matchMedia('(max-width:1100px)').matches)$('#mpWrap')?.scrollIntoView({behavior:'smooth',block:'start'})}
+function mpClose(){MP.sel=null;const p=$('#mpP');if(p)p.hidden=true;$$('.mpRow.on').forEach(b=>b.classList.remove('on'));if(MP.map)mpSync(mpBase(MP.rows).filter(x=>mpFOk(x,VS.mpF||'todos')))}
+const mpG=(g,k)=>{const ll=g.lat+','+g.lng;return k==='rota'?'https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving':k==='sv'?'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+ll:k==='earth'?'https://earth.google.com/web/@'+ll+',90a,350d,35y,0h,45t,0r':'https://www.google.com/maps/search/?api=1&query='+ll};
+function mpPedirTxt(c){return 'Olá '+(String(c.nome||'').split(' ')[0]||'')+', tudo bem? Aqui é da '+(cfg().empresa||'L.K Imports')+'. Para manter o seu cadastro atualizado, pode nos enviar a localização da sua casa por aqui? No WhatsApp é só tocar no clipe (📎) → Localização → Enviar localização atual. Obrigado!'}
+function mpPanel(r){const p=$('#mpP');if(!p)return;const c=r.c,s=MPST[r.st],g=r.g,st=p.scrollTop,first=String(c.nome||'').split(' ')[0];
+ const xa=r.at.find(x=>x.d.vencidas),xh=r.at.find(x=>x.d.hoje)||r.up?.x;
+ const msg=xa?msgCob(xa):xh?msgLem(xh,xh.d.hoje||r.up):'';
+ const big=r.st==='atraso'?[['Em atraso',r.dias+(r.dias===1?' dia':' dias'),'bad'],['Valor vencido',brl(r.venc),'']]:r.st==='hoje'?[['Deve hoje',brl(r.hoje),'wrn'],['Saldo a receber',brl(r.saldo),'']]:r.at.length?[['Próxima parcela',r.up?brl(r.up.rest):'—',r.st==='prox'?'gd':'',r.up?'vence '+fmtD(r.up.venc):''],['Saldo a receber',brl(r.saldo),'']]:[['Situação',r.st==='quit'?'Quitado':'Sem contrato',''],['Já pagou',brl(sum(S.pagamentos.filter(x=>x.clienteId===c.id),x=>x.valor)),'ok']];
+ const pct=r.tot?Math.round(r.pagas/r.tot*100):0,pr=g?MPPR[g.prec]||['mu',g.prec]:null;
+ const ph=`<button class="mpX" data-act="mpX" aria-label="Fechar">×</button>
+<div class="mpPh"><div class="mpAv mps-${r.st}">${esc(mpIni(c.nome))}</div><div><h3>${esc(c.nome)}</h3><p><span class="chip ${s[0]}">${esc(s[1])}</span>${c.ativo===false?' <span class="chip mu">Inativo</span>':''}${c.risco&&RISCO[c.risco]&&c.risco!=='normal'?` <span class="chip ${RISCO[c.risco][0]}">${RISCO[c.risco][1]}</span>`:''}</p></div></div>
+<div class="mpBig">${big.map(([l,v,k,sub])=>`<div class="${k?'mpb-'+k:''}"><span>${esc(l)}</span><b>${esc(v)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`).join('')}</div>
+${r.tot?`<div class="mpPr"><span>${r.pagas} de ${r.tot} parcelas pagas</span><b>${pct}%</b></div><div class="mpBarP big"><i style="width:${pct}%"></i></div>`:''}
+<div class="mpAc">${waNum(c.tel)?`<a class="btn ${r.st==='atraso'||r.st==='hoje'?'p':''}" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.tel)}${msg?'?text='+mpEnc(msg):''}">${ico('wa')}${xa?'Cobrar no WhatsApp':xh?'Lembrar no WhatsApp':'WhatsApp'}</a>`:''}${g?`<a class="btn" target="_blank" rel="noopener" href="${mpG(g,'rota')}">${ico('nav')}Rota no Google Maps</a>`:''}</div>
+${xa||r.at.some(x=>x.d.hoje)?`<div class="mpQ">${r.at.filter(x=>x.d.vencidas||x.d.hoje).map(x=>{const pp=x.d.ps.find(q=>q.st==='vencida')||x.d.hoje;return pp?`<button class="btn ok sm" data-act="qpay" data-k="${x.k}" data-id="${esc(x.id)}" data-n="${pp.n}">${ico('check')}Recebi ${brl(pp.rest)} · ${esc(x.k==='emp'?nC(x.o.numero):nV(x.o.numero))}</button>`:''}).join('')}</div>`:''}
+<section class="mpS"><h4>Contratos ativos</h4>${r.at.length?r.at.map(x=>`<button class="mpCt" data-act="${x.k==='emp'?'verEmp':'verVen'}" data-id="${esc(x.id)}"><span><b>${esc(x.rot)}</b><small>${esc(MODL[x.mod]||x.mod||'')} · ${x.d.ps.filter(q=>q.st==='paga'&&!(x.k==='ven'&&q.n===0)).length}/${x.n} pagas · saldo ${brl(x.d.saldo)}${x.d.prox?' · próxima '+fmtDs(x.d.prox.venc):''}</small></span>${chipSit(x.d)}</button>`).join(''):`<p class="muted small">Nenhum contrato ativo.${r.st==='quit'?' Cliente que já quitou: boa hora para oferecer uma nova compra.':''}</p><div class="acts"><button class="btn sm" data-act="novaVenPara" data-id="${esc(c.id)}">${ico('cart')}Nova venda</button><button class="btn sm" data-act="novoEmpPara" data-id="${esc(c.id)}">${ico('plus')}Empréstimo</button></div>`}</section>
+${r.at.length?`<section class="mpS"><h4>Próximas movimentações</h4><dl class="mpDl"><dt>Próxima parcela</dt><dd>${r.up?fmtD(r.up.venc)+' · '+brl(r.up.rest):'—'}</dd><dt>Próximos 7 dias</dt><dd>${brl(r.sete)}</dd><dt>Termina em</dt><dd>${r.fim?fmtD(r.fim):'—'}</dd><dt>Último pagamento</dt><dd>${r.ult?fmtD(r.ult.data)+' · '+brl(r.ult.valor):'—'}</dd></dl></section>`:''}
+<section class="mpS"><h4>Endereço</h4><p class="mpEnd">${esc([[c.endereco,c.numero].filter(Boolean).join(', '),c.comp].filter(Boolean).join(' · ')||'Sem endereço no cadastro')}<span class="sub">${esc([mpTitle(c.bairro),[mpCidade(c),mpUf(c)].filter(Boolean).join('/')].filter(Boolean).join(' · '))}${c.cep?' · CEP '+esc(c.cep):''}</span>${c.referenciaLocal?`<span class="sub">Referência: ${esc(c.referenciaLocal)}</span>`:''}</p>
+${r.alerta?`<div class="mpWarn">${ico('alert')}<span>O endereço do cadastro mudou depois que a posição foi ajustada. Confira o ponto.</span><button class="btn xs" data-act="mpManter" data-id="${esc(c.id)}">Manter ponto</button><button class="btn xs" data-act="mpRefaz" data-id="${esc(c.id)}">Usar novo endereço</button></div>`:''}
+${g?`<p class="small"><span class="chip ${pr[0]}">${esc(pr[1])}</span>${r.aprox?' <span class="muted">— use “Ajustar posição” para pôr o ponto na casa.</span>':''}</p>`:`<p class="small muted">${r.pend?'Localizando pelo endereço…':r.fal?'O endereço não foi encontrado automaticamente.':r.sEnd?'Cadastro sem endereço completo.':'Ainda sem ponto no mapa.'}</p>`}
+<div class="mpAc2">${g?`<a class="btn sm" target="_blank" rel="noopener" href="${mpG(g,'sv')}">${ico('pano')}Street View</a><a class="btn sm" target="_blank" rel="noopener" href="${mpG(g,'earth')}">${ico('earth')}Google Earth</a><a class="btn sm" target="_blank" rel="noopener" href="${mpG(g)}">${ico('pin')}Abrir no Google Maps</a>`:''}${c.mapa&&/^https:\/\//.test(c.mapa)?`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(c.mapa)}">${ico('pin')}Link do cliente</a>`:''}
+<button class="btn sm" data-act="mpAdj" data-id="${esc(c.id)}">${ico('target')}${g?'Ajustar posição':'Marcar no mapa'}</button>${waNum(c.tel)?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.tel)}?text=${mpEnc(mpPedirTxt(c))}">${ico('wa')}Pedir localização</a>`:''}${g&&g.fonte!=='link'&&mpTem(c)?`<button class="btn sm" data-act="mpRefaz" data-id="${esc(c.id)}">Refazer pelo endereço</button>`:!g&&mpTem(c)&&!r.pend?`<button class="btn sm" data-act="mpRefaz" data-id="${esc(c.id)}">Tentar de novo</button>`:''}</div></section>
+<div class="mpAc2" style="margin-top:4px"><button class="btn sm" data-act="cliVer" data-id="${esc(c.id)}">${ico('user')}Ficha completa</button>${waNum(c.tel)?`<span class="muted small" style="align-self:center">${esc(c.tel)}</span>`:''}</div>`;
+ if(p._h!==ph){p.innerHTML=ph;p._h=ph;p.scrollTop=st}p.hidden=false;p.dataset.id=c.id;p.setAttribute('aria-label','Cliente '+first)}
+
+/* ---------- ajustar posição (arrastar o ponto ou colar link/coordenadas) ---------- */
+function mpAdjOn(id){const L=window.L;const c=cli(id);if(!c)return;if(!MP.map||!L)return toast('O mapa ainda não carregou','err');
+ const g=mpGeoOk(c),ce=g||MP.map.getCenter();MP.sel=id;MP.adj={id,lat:ce.lat,lng:ce.lng};
+ MP.adjMk?.remove();MP.adjMk=L.marker([ce.lat,ce.lng],{draggable:true,autoPan:true,zIndexOffset:3000,keyboard:true,title:'Arraste até a casa',icon:L.divIcon({className:'mpIc',html:'<span class="mpAdjPin"></span>',iconSize:[36,48],iconAnchor:[18,46]})}).addTo(MP.map);
+ MP.adjMk.on('drag dragend',e=>{const p=e.target.getLatLng();MP.adj.lat=p.lat;MP.adj.lng=p.lng;mpAdjCoord()});
+ if((VS.mpLay||'sat')!=='sat')mpLayer('sat');MP.prog=true;MP.map.flyTo([ce.lat,ce.lng],g?Math.max(MP.map.getZoom(),18):Math.max(MP.map.getZoom(),15),{duration:.6});setTimeout(()=>{MP.prog=false},800);MP.auto=false;
+ $('#mpP').hidden=true;mpAdjBar()}
+function mpAdjMove(ll){if(!MP.adj)return;MP.adj.lat=ll.lat;MP.adj.lng=ll.lng;MP.adjMk?.setLatLng(ll);mpAdjCoord()}
+const mpAdjCoord=()=>{const e=$('#mpAdjC');if(e&&MP.adj)e.textContent=MP.adj.lat.toFixed(6)+', '+MP.adj.lng.toFixed(6)};
+function mpAdjBar(){const b=$('#mpAdj');if(!b||!MP.adj)return;const c=cli(MP.adj.id);if(!c)return mpAdjOff();if(b.dataset.id===MP.adj.id&&!b.hidden)return mpAdjCoord();b.dataset.id=MP.adj.id;
+ b.innerHTML=`<div class="mpAdjT"><b>Posição de ${esc(c.nome)}</b><span class="sub">Arraste o pino dourado até a casa (ou toque no mapa). Também pode colar o link de localização que o cliente mandou no WhatsApp ou as coordenadas.</span></div>
+<div class="mpAdjF"><input id="mpAdjL" placeholder="Colar link do Google Maps ou -8.76, -63.90" autocomplete="off"><button class="btn sm" data-act="mpAdjLink">Usar</button></div>
+<div class="mpAdjB"><span class="num muted small" id="mpAdjC"></span><button class="btn sm" data-act="mpAdjX">Cancelar</button><button class="btn p sm" data-act="mpAdjOk">${ico('check')}Salvar posição</button></div>`;b.hidden=false;mpAdjCoord()}
+function mpAdjOff(){MP.adjMk?.remove();MP.adjMk=null;MP.adj=null;const b=$('#mpAdj');if(b){b.hidden=true;b.dataset.id=''}}
+async function mpAdjOk(){if(!MP.adj)return;const {id,lat,lng}=MP.adj,c=cli(id);if(!c)return mpAdjOff();if(!mpOkLL(lat,lng))return toast('Posição inválida','err');
+ const geo={lat:+lat.toFixed(6),lng:+lng.toFixed(6),prec:'manual',fonte:'manual',src:'manual',ak:mpAk(c),ts:Date.now()};
+ if(await put('clientes',{...cli(id),geo})){log('alteração','cliente','Mapa: posição ajustada · '+c.nome);toast('Posição salva no cadastro de '+String(c.nome).split(' ')[0]);mpAdjOff();MP.sel=id;refresh()}}
+
+/* ---------- rota de cobrança (Google Maps, até 10 paradas, vizinho mais próximo) ---------- */
+async function mpRota(){const f=VS.mpF||'todos',base=mpBase(MP.rows).filter(r=>r.g&&(f==='todos'?(r.st==='atraso'||r.st==='hoje'):mpFOk(r,f)));
+ if(!base.length)return toast(f==='todos'?'Ninguém em atraso ou vencendo hoje com ponto no mapa.':'Nenhum cliente com ponto no mapa neste filtro.','err');
+ const w=window.open('about:blank','_blank');
+ const eu=await new Promise(res=>{if(!navigator.geolocation)return res(null);let ok=false;const tm=setTimeout(()=>{if(!ok)res(null)},7000);navigator.geolocation.getCurrentPosition(p=>{ok=true;clearTimeout(tm);res({lat:p.coords.latitude,lng:p.coords.longitude})},()=>{ok=true;clearTimeout(tm);res(null)},{timeout:6500,maximumAge:120000,enableHighAccuracy:false})});
+ const rest=base.slice().sort(mpOrd),ord=[];let at=eu||rest[0].g;
+ while(rest.length&&ord.length<10){let bi=0,bd=Infinity;rest.forEach((r,i)=>{const d=mpKm(at,r.g)-(r.st==='atraso'?.15:0);if(d<bd){bd=d;bi=i}});const r=rest.splice(bi,1)[0];ord.push(r);at=r.g}
+ const ll=r=>r.g.lat+','+r.g.lng,dest=ord[ord.length-1],wp=ord.slice(0,-1);
+ const url='https://www.google.com/maps/dir/?api=1'+(eu?'&origin='+eu.lat+','+eu.lng:'')+'&destination='+ll(dest)+(wp.length?'&waypoints='+mpEnc(wp.map(ll).join('|')):'')+'&travelmode=driving';
+ if(w){w.location.href=url}else modal(`<h2>Rota de cobrança</h2><p class="muted">O navegador bloqueou a nova aba. Toque para abrir:</p><a class="btn p" href="${esc(url)}" target="_blank" rel="noopener">${ico('nav')}Abrir rota no Google Maps</a>`);
+ toast('Rota com '+ord.length+' parada(s)'+(base.length>10?' — as 10 mais próximas; as outras ficam para a próxima rota':'')+'. Ordem: '+ord.map(r=>String(r.c.nome).split(' ')[0]).join(' → '))}
+
+/* ---------- botão na ficha do cliente ---------- */
+function mpBtnCli(c){return c?`<button class="btn" data-act="mpVer" data-id="${esc(c.id)}">${ico('pin')}Ver no mapa</button>`:''}
+
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-act]');if(!el||!LOGGED)return;const a=el.dataset.act;if(!/^mp/.test(a))return;const id=el.dataset.id;
+ switch(a){
+ case 'mpLay':mpLayer(el.dataset.k);break;
+ case 'mpF':VS.mpF=el.dataset.f;MP.auto=true;VIEWS.mapa.update();break;
+ case 'mpFit':MP.auto=true;mpClose();mpFit(mpBase(MP.rows).filter(r=>mpFOk(r,VS.mpF||'todos')),true);break;
+ case 'mpSel':mpSel(id,true);break;
+ case 'mpX':mpClose();break;
+ case 'mpAdj':mpAdjOn(id);break;
+ case 'mpAdjX':{const sid=MP.adj?.id;mpAdjOff();if(sid)mpSel(sid,false);break}
+ case 'mpAdjOk':await mpAdjOk();break;
+ case 'mpAdjLink':{const v=$('#mpAdjL')?.value||'',ll=mpLL(v);if(!ll){toast(/goo\.gl|app\.goo/.test(v)?'Link curto: abra o link, toque em “Compartilhar” → “Copiar link” no navegador do computador, ou cole as coordenadas (ex.: -8.76, -63.90).':'Não encontrei coordenadas nesse texto. Cole o link completo do Google Maps ou “-8.76, -63.90”.','err');break}
+  mpAdjMove(ll);MP.prog=true;MP.map?.setView([ll.lat,ll.lng],Math.max(MP.map.getZoom(),18));setTimeout(()=>{MP.prog=false},350);toast('Ponto movido para o link. Confira e toque em “Salvar posição”.');break}
+ case 'mpRefaz':await mpRefaz(id);break;
+ case 'mpManter':{const c=cli(id);if(c?.geo&&await put('clientes',{...c,geo:{...c.geo,ak:mpAk(c),ts:Date.now()}})){log('alteração','cliente','Mapa: posição mantida após mudança de endereço · '+c.nome);toast('Ponto mantido')}break}
+ case 'mpRota':await mpRota();break;
+ case 'mpGeoNow':MP.geo.pausa=0;mpWork(true).catch(x=>console.error(x));break;
+ case 'mpRetryLoad':{const l=$('#mpLoad');if(l)l.innerHTML='<span class="mpSpin"></span>Carregando mapa…';mpLeaflet().then(()=>{if(cur==='mapa')mpInit()}).catch(()=>{if(l)l.innerHTML='<div><b>Ainda sem conexão com o mapa.</b><button class="btn sm" data-act="mpRetryLoad" style="margin-top:10px">Tentar de novo</button></div>'});break}
+ case 'mpVer':{closeModal();VS.mpSel=id;if(cur==='mapa'){MP._flown=true;mpSel(id,true)}else{MP._flown=false;location.hash='mapa'}break}
+ }});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||cur!=='mapa'||!$('#modal').hidden)return;if(MP.adj){const sid=MP.adj.id;mpAdjOff();mpSel(sid,false)}else if(MP.sel)mpClose()});
 
 /* =====================================================================
    RELATÓRIOS (PDF / Excel)
