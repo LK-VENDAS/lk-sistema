@@ -67,6 +67,7 @@ Sistema web de empréstimos, vendas de iPhone (diária, semanal, quinzenal, mens
 Quando uma atualização trouxer um `firestore.rules` novo, cole o conteúdo dele de novo em **Firebase → Firestore Database → Regras → Publicar**. Sem isso, a parte nova do sistema não consegue gravar (o resto continua funcionando).
 
 ### Histórico de versões
+- **30/12/2026** — **Equipe e acessos** (Controle): logins para funcionários, cada um só com as telas liberadas (ex.: Cobrança do dia, Avaliação, Estoque, Simulador, Banco de clientes e Mapa). Conta própria no Firebase, chave dos dados selada só para ele, permissões checadas pelo Firebase, ações na Auditoria com o nome dele, suspensão na hora. **Precisa publicar o novo firestore.rules.**
 - **29/12/2026 (2)** — **Gasto × retorno** nos painéis de empréstimos e de vendas de iPhone: gasto real (dinheiro emprestado / custo dos aparelhos vendidos), quanto já voltou para o caixa, quanto falta para empatar e o retorno se todos pagarem, com barra comparativa. Só visualização; contratos e vendas canceladas ficam fora. Sem mudança no banco nem nas regras.
 - **29/12/2026** — novo **Mapa de clientes** (Pessoas): cada cliente no endereço do cadastro, com satélite, mapa simplificado e ruas; pinos coloridos pela situação (em atraso, vence hoje, em breve, em dia, quitado, sem contrato); painel do cliente com dias de atraso, valor vencido, parcelas pagas, contratos, próximas movimentações, “Recebi”, cobrança e pedido de localização pelo WhatsApp, rota, Street View e Google Earth; ajuste do ponto arrastando ou colando o link do Google Maps; rota de cobrança com até 10 paradas; localização automática de clientes novos. **Sem mudança nas regras do Firestore.**
 - **26/12/2026** — **Portal do cliente**: Área do cliente (`cliente.html`) com criação de acesso, cadastro com fiador e documentos, análise e aprovação pelo ADMIN-LK, painel com contratos e atrasos, simulação de compra/upgrade, avaliação do próprio iPhone, catálogo sem dados internos e simulações salvas. No painel: módulo **Portal do cliente**, publicação automática, resposta às simulações, convite pelo WhatsApp e **proposta com link** no WhatsApp. Regras do Firestore com as coleções do portal.
@@ -112,6 +113,20 @@ Página separada do painel: `cliente.html` (endereço: `https://lk-vendas.github
 4. Envie o link aos clientes (botão “Compartilhar no WhatsApp” ou “Convidar ao portal” na ficha do cliente).
 
 **No dia a dia:** o contador do menu avisa novos cadastros e simulações. Abra o cadastro, confira os documentos e clique em **Aprovar e vincular** (escolha o cliente já existente no banco ou crie um novo). Catálogo, tabelas e extratos são publicados sozinhos sempre que o sistema está aberto. No Simulador, o botão **Enviar proposta com link** gera o link seguro e abre o WhatsApp do cliente com a mensagem pronta.
+
+## Equipe e acessos (funcionários)
+
+**Onde:** Controle → **Equipe e acessos** (só o ADMIN-LK vê).
+
+**Criar um acesso:** Novo acesso → usuário (ex.: WENDEL), nome, senha inicial (mín. 8, com letras e números) → marque as telas e o que ele pode fazer → Criar acesso. O funcionário entra no mesmo endereço do sistema, na mesma tela de login, com esse usuário e senha. Ele pode trocar a senha dele no ícone de chave, ao lado do cadeado.
+
+**O que o funcionário nunca vê nem faz:** Visão geral, painéis, contratos e vendas (lista), caixa, relatórios gerais, auditoria, portal, bloqueio, propostas, configurações e Equipe. Não exclui, não cancela, não renegocia, não estorna e não dá desconto. O Firebase recusa essas leituras e gravações mesmo que alguém tente por fora das telas.
+
+**Permissões (marcadas por acesso):** confirmar pagamentos (só desfaz o que ele mesmo lançou, até 10 minutos depois) · cadastrar e editar clientes, aparelhos, avaliações e posição no mapa · ver custo e lucro (desmarcado: aparelho cadastrado por ele fica com “custo a informar” para você completar).
+
+**Controle:** tudo o que ele faz aparece na Auditoria com o nome dele entre colchetes. **Suspender** tira o acesso na hora, mesmo com ele conectado. **Nova senha** define outra senha (a antiga para de funcionar). Se você trocar a senha do ADMIN-LK, a equipe continua entrando normalmente.
+
+**Requisito no Firebase:** Authentication → Configurações → “Ativar criação (inscrição)” ligado (o mesmo do Portal do cliente) e o firestore.rules novo publicado.
 
 ## Mapa de clientes
 

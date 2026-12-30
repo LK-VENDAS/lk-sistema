@@ -1,6 +1,7 @@
 rules_version = '2';
 // L.K IMPORTS · regras do Firestore
-// Só a conta do administrador (e-mail abaixo) lê e grava os dados da empresa.
+// Só a conta do administrador (e-mail abaixo) lê e grava todos os dados da empresa.
+// Contas da equipe (coleção equipe) leem e gravam só o que as permissões delas liberam.
 // Troque o e-mail para o mesmo que está em firebase-config.js → usuarios → "ADMIN-LK".
 // Portal do cliente: cada cliente só enxerga o que é dele, e nada é gravado sem cifra.
 service cloud.firestore {
@@ -19,6 +20,15 @@ service cloud.firestore {
         && request.resource.data.ct.size() < 1000000;
     }
 
+    // Funcionário da equipe: conta própria, ativa, com permissões definidas pelo admin.
+    function eqDoc() { return get(/databases/$(database)/documents/equipe/$(request.auth.uid)).data; }
+    function equipe() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/equipe/$(request.auth.uid))
+        && eqDoc().ativo == true;
+    }
+    function eqPode(p) { return equipe() && eqDoc().perms[p] == true; }
+
     // Sal e verificador da senha (não revelam a senha nem a chave).
     match /cofre/meta {
       allow read: if admin();
@@ -34,6 +44,45 @@ service cloud.firestore {
       allow create, update: if admin() && cifrado()
         && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque',
                        'avaliacoes', 'caixa', 'auditoria', 'config', 'propostas', 'dispositivos'];
+
+      // ----- EQUIPE (funcionário com acesso limitado) -----
+      // lê só o que a cobrança, o estoque, a avaliação, o simulador, os clientes e o mapa precisam.
+      // caixa, auditoria, propostas e bloqueio de aparelhos ficam fechados para a equipe.
+      allow read: if equipe()
+        && colecao in ['clientes', 'emprestimos', 'vendas', 'pagamentos', 'estoque', 'avaliacoes', 'config'];
+      // cadastra e edita clientes, aparelhos e avaliações (nunca exclui)
+      allow create, update: if eqPode('cad') && cifrado()
+        && colecao in ['clientes', 'estoque', 'avaliacoes'];
+      // confirma pagamentos com a hora certa; só desfaz o que ele mesmo lançou, nos 10 minutos seguintes
+      allow create: if eqPode('pagar') && colecao == 'pagamentos'
+        && request.resource.data.keys().hasOnly(['iv', 'ct', 'ts', 'eq'])
+        && request.resource.data.iv is string && request.resource.data.ct is string
+        && request.resource.data.ct.size() < 1000000
+        && request.resource.data.eq == request.auth.uid
+        && request.resource.data.ts is int
+        && request.resource.data.ts > request.time.toMillis() - 600000
+        && request.resource.data.ts < request.time.toMillis() + 600000;
+      allow delete: if eqPode('pagar') && colecao == 'pagamentos'
+        && resource.data.get('eq', '') == request.auth.uid
+        && request.time.toMillis() - resource.data.ts < 600000;
+      // o que a equipe faz fica registrado na auditoria (ela grava, mas não lê nem apaga)
+      allow create: if equipe() && cifrado() && colecao == 'auditoria';
+    }
+
+    // ===================== EQUIPE: contas dos funcionários =====================
+    // permissões, chave pública, chave privada cifrada com a senha dele e a chave dos dados selada para ele
+    match /equipe/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wrap', 'alterado']));
+    }
+    // usuário → e-mail interno (para a tela de login achar a conta); não tem dado de cliente
+    match /equipe_idx/{u} {
+      allow get: if true;
+      allow list: if admin();
+      allow write: if admin();
     }
 
     // ===================== PORTAL DO CLIENTE =====================
