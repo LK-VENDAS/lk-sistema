@@ -2589,7 +2589,7 @@ async function authPass(p,email){return (await kdf(p,b64(te.encode('lk-auth|'+St
   try{await entrar(u,p);abrir()}
   catch(x){K=null;KRAW=null;EQ=null;try{if(FBA?.currentUser)await FBA.signOut()}catch(e){}const n=F.n+1;setF({n,u:n>=5?Date.now()+60000*Math.min(10,n-4):0});await new Promise(r=>setTimeout(r,Math.min(4000,500*n)));B.disabled=false;B.textContent='Entrar no sistema';M.textContent=msgDe(x)+(x?.code==='senha'&&n>=3?' ('+n+' tentativas)':'')}};
  $('#lgFirst').onclick=async()=>{const M=$('#lgMsg'),u=$('#lgU').value.trim(),p=$('#lgP').value,em=emailDe(u);M.textContent='';
-  if(!u||!p)return M.textContent='Digite o usuário e a senha inicial e clique de novo.';if(!em)return M.textContent='Usuário não cadastrado em firebase-config.js.';
+  if(!u||!p)return M.textContent='Digite o usuário e a senha inicial e clique de novo.';if(!em)return M.textContent='Este botão é só para o administrador (ADMIN-LK) no primeiro uso. Funcionário da equipe: use “Entrar no sistema” depois que o administrador criar o seu acesso em Equipe e acessos.';
   const b=$('#lgFirst');b.disabled=true;b.textContent='Criando conta…';
   try{if((await kdf(p,AUTH.salt)).verify!==AUTH.verify||u.toUpperCase()!==AUTH.user)throw{code:'senha'};
    await FBA.createUserWithEmailAndPassword(em,await authPass(p,em));DB=FS;MODE='cloud';await Cloud.open(p);abrir();toast('Conta do administrador criada no Firebase. Agora desative novos cadastros no console (veja o README).')}
